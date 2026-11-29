@@ -4312,6 +4312,78 @@ body.avatar-modal-open{
 }
 </style>
 
+<style>
+/* ===== 🛍️ LOJA / INVENTÁRIO / DESAFIOS ===== */
+.userMenuPoints{ margin:6px 0; padding:8px 10px; border-radius:12px; background:rgba(255,215,0,.10); border:1px solid rgba(255,215,0,.25); font-weight:800; font-size:13px; text-align:center; color:#ffd43b; }
+#tfChalDot{ display:none; background:#ff4d6d; color:#fff; font-size:10px; font-weight:900; min-width:16px; height:16px; line-height:16px; border-radius:999px; text-align:center; padding:0 4px; margin-left:4px; }
+.modal-box.tf-shop-box{ width:min(900px,96vw); max-width:96vw; max-height:90vh; padding:20px; text-align:left; display:flex; flex-direction:column; overflow:hidden; }
+.tf-shop-head{ display:flex; align-items:center; gap:12px; margin-bottom:12px; }
+.tf-shop-head h2{ color:gold; margin:0; flex:1; font-size:22px; }
+.tf-shop-points{ background:rgba(255,215,0,.12); border:1px solid rgba(255,215,0,.35); color:#ffd43b; padding:7px 14px; border-radius:999px; font-weight:900; }
+#tfTabs, #tfCats{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
+#tfTabs button, #tfCats button{ background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.10); color:#fff; padding:8px 14px; border-radius:999px; font-weight:800; font-size:13px; cursor:pointer; }
+#tfTabs button.on, #tfCats button.on{ background:linear-gradient(90deg,#ffd700,#ffb700); color:#111; border-color:rgba(255,215,0,.5); }
+#tfChalBadge{ display:none; background:#ff4d6d; color:#fff; font-size:10px; font-weight:900; min-width:16px; height:16px; line-height:16px; border-radius:999px; text-align:center; padding:0 4px; margin-left:4px; font-style:normal; }
+#tfShopBody{ overflow-y:auto; padding-right:6px; flex:1; min-height:240px; }
+.tf-note{ font-size:12px; opacity:.85; margin-bottom:12px; line-height:1.5; }
+.tf-load, .tf-empty{ opacity:.8; padding:30px 10px; text-align:center; }
+.tf-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:12px; }
+.tf-card{ border-radius:18px; border:1px solid color-mix(in srgb, var(--rc,#888) 45%, transparent); background:rgba(255,255,255,.05); padding:12px 8px; text-align:center; display:flex; flex-direction:column; align-items:center; gap:6px; min-width:0; transition:.2s; }
+.tf-card:hover{ transform:translateY(-2px); box-shadow:0 10px 24px rgba(0,0,0,.25); }
+.tf-card.eq{ border-color:rgba(255,215,0,.7); background:rgba(255,215,0,.08); }
+.tf-card.owned:not(.eq){ opacity:.75; }
+.tf-prev{ height:64px; display:flex; align-items:center; justify-content:center; max-width:100%; overflow:hidden; }
+.tf-av{ width:60px; height:60px; border-radius:50%; object-fit:cover; border:2px solid rgba(255,255,255,.12); background:rgba(255,255,255,.04); }
+.tf-fw{ flex:0 0 58px; width:58px; height:58px; }
+.tf-fw .tf-av-sm{ width:44px; height:44px; }
+.tf-emoji{ font-size:36px; line-height:1; }
+.tf-nick{ font-weight:900; font-size:15px; max-width:110px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.tf-titlepill{ font-size:11px; font-weight:800; padding:5px 10px; border-radius:999px; background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.12); }
+.tf-nm{ font-weight:800; font-size:13px; line-height:1.2; word-break:break-word; }
+.tf-rar{ font-size:10px; font-weight:900; letter-spacing:.4px; color:var(--rc,#9aa4b2); text-transform:uppercase; }
+.tf-btn{ border:none; cursor:pointer; padding:7px 12px; border-radius:999px; font-weight:900; font-size:12px; background:rgba(255,255,255,.12); color:#fff; margin-top:auto; }
+.tf-btn:hover{ background:rgba(255,255,255,.2); }
+.tf-btn.buy{ background:linear-gradient(90deg,#ffd700,#ffb700); color:#111; }
+.tf-own{ font-size:11px; font-weight:800; opacity:.8; margin-top:auto; padding:6px 0; }
+.tf-own.eq{ color:#ffd43b; opacity:1; }
+.tf-streak{ padding:10px 12px; border-radius:14px; background:rgba(255,120,0,.12); border:1px solid rgba(255,120,0,.3); font-weight:800; margin-bottom:10px; }
+.tf-streak span{ font-weight:500; opacity:.8; font-size:11px; }
+.tf-gt{ margin:14px 0 8px; font-weight:900; color:gold; }
+.tf-gt small{ color:#fff; opacity:.6; font-weight:500; }
+.tf-ch{ display:flex; align-items:center; gap:12px; padding:10px 12px; border-radius:14px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.08); margin-bottom:8px; }
+.tf-ch.done{ opacity:.6; }
+.tf-ch-l{ flex:1; min-width:0; }
+.tf-ch-t{ font-weight:800; font-size:14px; }
+.tf-ch-d{ font-size:12px; opacity:.75; margin:2px 0 6px; }
+.tf-bar{ height:7px; border-radius:999px; background:rgba(255,255,255,.10); overflow:hidden; }
+.tf-bar i{ display:block; height:100%; background:linear-gradient(90deg,#7cf3ff,#4dabf7); }
+.tf-ch-p{ font-size:11px; opacity:.7; margin-top:3px; }
+.tf-ch-r{ flex:0 0 auto; }
+.tf-ch-r .tf-btn, .tf-ch-r .tf-own{ margin-top:0; white-space:nowrap; }
+@media (max-width:560px){ .tf-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); } .tf-ch{ flex-direction:column; align-items:stretch; } }
+
+/* ===== nomes coloridos (chat, perfil, loja) ===== */
+@keyframes tfShift{ 0%{ background-position:0% 50%; } 100%{ background-position:200% 50%; } }
+.nc-ruby{ color:#ff4d6d !important; }
+.nc-ocean{ color:#4dabf7 !important; }
+.nc-lime{ color:#69db7c !important; }
+.nc-sun{ color:#ffd43b !important; }
+.nc-violet{ color:#b197fc !important; }
+.nc-orange{ color:#ff922b !important; }
+.nc-sunset, .nc-aurora, .nc-ice, .nc-rainbow, .nc-goldshine{
+  display:inline-block; max-width:100%;
+  -webkit-background-clip:text; background-clip:text;
+  -webkit-text-fill-color:transparent; color:transparent !important;
+}
+.nc-sunset{ background-image:linear-gradient(90deg,#ff7e5f,#feb47b,#ff5e9c); }
+.nc-aurora{ background-image:linear-gradient(90deg,#00ffa3,#03e1ff,#a066ff); }
+.nc-ice{ background-image:linear-gradient(90deg,#e0f7ff,#7fd3ff,#bfeaff); }
+.nc-rainbow{ background-image:linear-gradient(90deg,#ff3b3b,#ff9900,#ffee00,#33dd55,#33aaff,#9b59ff,#ff3b3b); background-size:200% 100%; animation:tfShift 4s linear infinite; }
+.nc-goldshine{ background-image:linear-gradient(90deg,#b8860b,#ffd700,#fff3a0,#ffd700,#b8860b); background-size:200% 100%; animation:tfShift 3s linear infinite; }
+.nc-neon{ color:#7dffea !important; text-shadow:0 0 6px #00ffd5, 0 0 14px #00ffd5; }
+.tf-badge{ font-size:13px; line-height:1; }
+.global-chat-title{ font-size:10px; opacity:.7; padding:0 4px; margin-top:-2px; }
+</style>
 </head>
 <body class="theme-default">
   <div class="sidebar-overlay" id="sidebarOverlay"></div>
@@ -4442,8 +4514,10 @@ body.avatar-modal-open{
 
         <div id="userMenuBox" class="userMenuBox" style="display:none;">
           <button class="userMenuItem" id="openProfileBtn">👤 Perfil</button>
-          <button class="userMenuItem" id="openAvatarPickerBtn">🖼️ Trocar avatar</button>
-          <button class="userMenuItem" id="openFramePickerBtn">🖼️ Quadro de avatar</button>
+          <div class="userMenuPoints">💰 <b id="tfPoints">0</b> pontos</div>
+          <button class="userMenuItem" id="tfOpenShopBtn">🛍️ Loja</button>
+          <button class="userMenuItem" id="tfOpenInvBtn">🎒 Inventário</button>
+          <button class="userMenuItem" id="tfOpenChalBtn">🎯 Desafios <span id="tfChalDot"></span></button>
           <button class="userMenuItem" id="openGameBtn">🎮 Game</button>
           <button class="userMenuItem" id="openAchBtn">🏆 <span id="achMenuCount">Conquistas</span></button>
           <button class="userMenuItem" id="logoutBtn">🚪 Sair</button>
@@ -4616,6 +4690,24 @@ body.avatar-modal-open{
       </div>
     </div>
 
+
+    <!-- ===== LOJA / INVENTÁRIO / DESAFIOS ===== -->
+    <div id="tfShopModal" class="modal-overlay">
+      <div class="modal-box tf-shop-box">
+        <div class="tf-shop-head">
+          <h2>🛍️ Loja ToolFlix</h2>
+          <div class="tf-shop-points">💰 <b id="tfShopPoints">0</b></div>
+          <button id="tfShopClose" class="nav-item" style="padding:8px 12px;">✖</button>
+        </div>
+        <div id="tfTabs">
+          <button data-tab="shop">🛍️ Loja</button>
+          <button data-tab="inv">🎒 Inventário</button>
+          <button data-tab="chal">🎯 Desafios <i id="tfChalBadge"></i></button>
+        </div>
+        <div id="tfCats"></div>
+        <div id="tfShopBody"></div>
+      </div>
+    </div>
 
     <!-- ===== MODAL CONQUISTAS ===== -->
     <div id="achModal" class="modal-overlay">
@@ -5485,7 +5577,7 @@ const MASTER_NICK = "Srgokucheats";
         avatar: j.profile.avatar,
         premium: !!j.profile.premium,
         password_temp: !!j.profile.passwordTemp,
-        frame: j.profile.frame || "auto"
+        frame: j.profile.frame || "none"
       });
       if(j.profile.frame) setSavedFrame(j.profile.frame);
       updateUserUI?.();
@@ -5622,7 +5714,8 @@ const MASTER_NICK = "Srgokucheats";
 
     let profileFrameHtml = "";
     try{
-      const pfs = (profile.frame === "none") ? "" : (profile.frame && profile.frame !== "auto" ? getFramePath(parseInt(profile.frame) || profile.level || 1) : getFramePath(profile.level || 1));
+      const pfn = parseInt(profile.frame);
+      const pfs = (!isNaN(pfn) && pfn >= 1 && pfn <= 15) ? getFramePath(pfn) : "";
       if(pfs) profileFrameHtml = `<img class="avatar-frame-img" src="${pfs}" alt="" style="inset:-8px;width:calc(100% + 16px);height:calc(100% + 16px);">`;
     }catch(e){}
 
@@ -5636,7 +5729,8 @@ const MASTER_NICK = "Srgokucheats";
           ${profileFrameHtml}
         </div>
         <div style="min-width:0;">
-          <div style="font-size:24px; font-weight:900; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${safeStr(profile.nick || "Jogador")}</div>
+          <div style="font-size:24px; font-weight:900; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${profile.badgeEmoji ? `<span class="tf-badge" style="font-size:20px;">${safeStr(profile.badgeEmoji)}</span> ` : ""}<span class="${safeStr(profile.nameClass || "")}">${safeStr(profile.nick || "Jogador")}</span></div>
+          ${profile.titleText ? `<div style="font-size:12px; opacity:.75; margin-top:2px;">${safeStr(profile.titleText)}</div>` : ""}
           <div style="opacity:.82; margin-top:4px;">Nível ${Number(profile.level || 1)} • ${Number(profile.xp || 0)} XP</div>
           <div style="margin-top:8px;">
             <span class="profile-chip">${adminText}</span>
@@ -6142,19 +6236,17 @@ const MASTER_NICK = "Srgokucheats";
   }
 
   function getSavedFrame(){
-    try { return localStorage.getItem("toolflix_frame") || "auto"; }
-    catch { return "auto"; }
+    try { const f = localStorage.getItem("toolflix_frame") || "none"; return f === "auto" ? "none" : f; }
+    catch { return "none"; }
   }
 
   function setSavedFrame(f){ localStorage.setItem("toolflix_frame", f); }
 
   function getCurrentFramePath(level){
     const mode = getSavedFrame();
-    if(mode === "none") return "";
-    if(mode === "auto") return getFramePath(level);
     const num = parseInt(mode);
-    if(!isNaN(num) && num >= 1 && num <= 15 && num <= level) return getFramePath(num);
-    return getFramePath(level);
+    if(!isNaN(num) && num >= 1 && num <= 15) return getFramePath(num);
+    return "";
   }
 
   function applyFrameToAvatar(imgEl, level){
@@ -6216,9 +6308,7 @@ const MASTER_NICK = "Srgokucheats";
       }
       return `/toolflix/assets/img/avatars/${raw}`;
     }
-    const byLevel = item?.avatar_level || item?.level || getAutoAvatarLevelFromXp(item?.xp || 0);
-    const level = clampAvatarLevel(byLevel);
-    return `/toolflix/assets/img/avatars/level-${level}-1.webp`;
+    return `/toolflix/assets/img/avatars/level-1-1.webp`;
   }
 
   function ensureUserAvatarEl(){
@@ -6574,7 +6664,7 @@ document.getElementById("userArea")?.addEventListener("click", ()=>{
 
       setLoginFailCount(0);
       saveAuth({ token: j2.token, userId: j2.user.id, nick: j2.user.nick });
-      saveUser({ nick: j2.user.nick, xp: Number(j2.user.xp || 0), password_temp: !!j2.user.password_temp, frame: j2.user.frame || "auto" });
+      saveUser({ nick: j2.user.nick, xp: Number(j2.user.xp || 0), password_temp: !!j2.user.password_temp, frame: j2.user.frame || "none" });
       upsertSavedProfile({ nick: j2.user.nick, xp: Number(j2.user.xp || 0), premium: !!j2.user.premium });
       profileCache = null;
       const freshProfile = await fetchProfileMe(true);
@@ -9946,13 +10036,9 @@ document.addEventListener("DOMContentLoaded", function(){
 
   function getChatFrameSrc(msg){
     if(!msg || msg.is_guest) return "";
-    const frame = msg.frame || "auto";
-    if(frame === "none") return "";
-    const level = msg.level || 1;
-    if(frame === "auto") return getFramePath(level);
-    const num = parseInt(frame);
+    const num = parseInt(msg.frame);
     if(!isNaN(num) && num >= 1 && num <= 15) return getFramePath(num);
-    return getFramePath(level);
+    return "";
   }
 
   function globalChatRowHtml(msg){
@@ -9974,8 +10060,10 @@ document.addEventListener("DOMContentLoaded", function(){
         </div>
         <div class="global-chat-body">
           <div class="global-chat-head">
-            <div class="global-chat-name" data-profile-nick="${escapeHtml(String(msg?.nick || ""))}">${escapeHtml(formatGlobalAuthor(msg))}</div>
+            ${msg?.badgeEmoji ? `<span class="tf-badge">${escapeHtml(String(msg.badgeEmoji))}</span>` : ""}
+            <div class="global-chat-name ${escapeHtml(String(msg?.nameClass || ""))}" data-profile-nick="${escapeHtml(String(msg?.nick || ""))}">${escapeHtml(formatGlobalAuthor(msg))}</div>
           </div>
+          ${msg?.titleText ? `<div class="global-chat-title">${escapeHtml(String(msg.titleText))}</div>` : ""}
           <div class="${bubbleClass}">${quoteHtml}${deleted ? escapeHtml(bubbleText) : linkGlobalMentions(bubbleText)}</div>
           <div class="global-chat-meta">${formatGlobalTime(msg?.created_at)}</div>
           ${globalChatDeleteButtonHtml(msg)}
@@ -10437,8 +10525,7 @@ document.addEventListener("DOMContentLoaded", function(){
       return "/toolflix/assets/img/avatars/" + raw;
     }
 
-    const lv = Number(u.level || 1) || 1;
-    return "/toolflix/assets/img/avatars/level-" + Math.max(1, Math.min(15, lv)) + "-1.webp";
+    return "/toolflix/assets/img/avatars/level-1-1.webp";
   }
 
   window.tfRefreshOwnChatAvatar = function(){
@@ -11710,12 +11797,12 @@ document.addEventListener("DOMContentLoaded",()=>{
   function avatarSrc(u){
     const raw = String(u.avatar || "").trim();
     if(/^level-\d+-[1-3]\.webp$/i.test(raw)) return "/toolflix/assets/img/avatars/" + raw;
-    return "/toolflix/assets/img/avatars/level-" + clampLv(u.level) + "-1.webp";
+    return "/toolflix/assets/img/avatars/level-1-1.webp";
   }
   function frameSrc(u){
-    if(u.frame === "none") return "";
-    if(u.frame && u.frame !== "auto"){ const n = parseInt(u.frame); if(!isNaN(n)) return "/toolflix/assets/img/molduras/avatar-" + clampLv(n) + ".png"; }
-    return "/toolflix/assets/img/molduras/avatar-" + clampLv(u.level) + ".png";
+    const n = parseInt(u.frame);
+    if(!isNaN(n) && n >= 1 && n <= 15) return "/toolflix/assets/img/molduras/avatar-" + clampLv(n) + ".png";
+    return "";
   }
 
   async function loadRanking(){
@@ -11778,6 +11865,424 @@ document.addEventListener("DOMContentLoaded",()=>{
         if(ov && ov.classList.contains("open")) window.closeRanking();
       }
     });
+  });
+})();
+</script>
+
+<script>
+/* =====================================================
+   🛍️ LOJA + 🎒 INVENTÁRIO + 🎯 DESAFIOS (pontos)
+   Tudo que vale (saldo, compra, equipar, resgate) é validado no servidor.
+===================================================== */
+(function(){
+  "use strict";
+
+  const API = API_BASE;
+  const BASE_AV = "level-1-1.webp";
+
+  const CATS = [
+    { id:"avatar", label:"🖼️ Avatares" },
+    { id:"frame",  label:"🔲 Molduras" },
+    { id:"color",  label:"🎨 Nome colorido" },
+    { id:"badge",  label:"🏅 Selos" },
+    { id:"title",  label:"📛 Títulos" },
+    { id:"xp",     label:"⚡ XP" }
+  ];
+  const RARITY = {
+    common:    ["Comum",    "#9aa4b2"],
+    rare:      ["Raro",     "#4dabf7"],
+    epic:      ["Épico",    "#b197fc"],
+    legendary: ["Lendário", "#ffd43b"]
+  };
+  const NONE_LABEL = { frame:"Sem moldura", color:"Nome padrão", badge:"Sem selo", title:"Sem título" };
+
+  const state = { tab:"shop", cat:"avatar", data:null, chal:null, busy:false };
+
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+  async function call(path, opts){
+    opts = opts || {};
+    try{
+      const r = await fetch(API + path, {
+        method: opts.method || "GET",
+        headers: { "Content-Type":"application/json", "Authorization":"Bearer " + getToken() },
+        body: opts.body
+      });
+      const j = await r.json().catch(() => ({}));
+      return { ok: r.ok && j && j.ok !== false, status: r.status, j: j || {} };
+    }catch(e){
+      return { ok:false, status:0, j:{ error:"NETWORK" } };
+    }
+  }
+
+  function errText(j){
+    switch(j && j.error){
+      case "NOT_ENOUGH_POINTS": return "Pontos insuficientes: faltam " + Math.max(0, (j.need||0) - (j.have||0)) + " 💰";
+      case "ALREADY_OWNED":     return "Você já tem esse item.";
+      case "XP_DAILY_LIMIT":    return "Limite diário de XP comprado atingido (" + (j.cap||1500) + " XP por dia).";
+      case "NOT_OWNED":         return "Você ainda não tem esse item.";
+      case "ALREADY_CLAIMED":   return "Essa recompensa já foi resgatada.";
+      case "NOT_COMPLETED":     return "Esse desafio ainda não foi concluído.";
+      case "NETWORK":           return "Sem conexão com o servidor. Tente de novo.";
+      case "NO_TOKEN":
+      case "TOKEN_INVALID":     return "Sua sessão expirou. Entre novamente.";
+      default:                  return "Algo deu errado. Tente de novo.";
+    }
+  }
+
+  function setPoints(n){
+    n = Number(n || 0);
+    window.__tfPoints = n;
+    ["tfPoints","tfShopPoints"].forEach(function(id){
+      const e = $(id);
+      if(e) e.textContent = n.toLocaleString("pt-BR");
+    });
+  }
+
+  // aplica no site o perfil devolvido pelo servidor (avatar, moldura, xp, pontos...)
+  function applyProfile(p){
+    if(!p) return;
+    profileCache = p;
+    const old = loadUser() || {};
+    saveUser(Object.assign({}, old, {
+      nick: p.nick,
+      xp: Number(p.xp || 0),
+      avatar: p.avatar,
+      premium: !!p.premium,
+      frame: p.frame || "none"
+    }));
+    setSavedFrame(p.frame || "none");
+    setPoints(p.points);
+    updateUserUI();
+    const ua = $("userAvatar");
+    if(ua && p.avatar) ua.src = "/toolflix/assets/img/avatars/" + p.avatar + "?v=" + Date.now();
+    if(typeof window.tfRefreshOwnChatAvatar === "function") setTimeout(window.tfRefreshOwnChatAvatar, 80);
+  }
+
+  /* ---------- dados ---------- */
+  async function loadShop(){
+    const r = await call("/api/shop");
+    if(r.ok){ state.data = r.j; setPoints(r.j.points); }
+    else showToast(errText(r.j));
+    return r.ok;
+  }
+
+  async function loadChal(){
+    const r = await call("/api/challenges");
+    if(r.ok){ state.chal = r.j; setPoints(r.j.points); updateDot(r.j); }
+    return r.ok;
+  }
+
+  function updateDot(c){
+    const n = (c && c.challenges ? c.challenges : []).filter(function(x){ return x.claimable; }).length;
+    const b = $("tfChalBadge");
+    const d = $("tfChalDot");
+    if(b){ b.textContent = n ? String(n) : ""; b.style.display = n ? "inline-block" : "none"; }
+    if(d){ d.textContent = n ? String(n) : ""; d.style.display = n ? "inline-block" : "none"; }
+  }
+
+  /* ---------- render ---------- */
+  function isEquipped(it){
+    const e = state.data && state.data.equipped;
+    if(!e) return false;
+    if(it.type === "avatar") return e.avatar === it.key;
+    if(it.type === "frame")  return e.frame === it.key;
+    if(it.type === "color")  return e.color === it.key;
+    if(it.type === "badge")  return e.badge === it.key;
+    if(it.type === "title")  return e.title === it.key;
+    return false;
+  }
+
+  function preview(it){
+    const nick = ((loadUser() || {}).nick) || "SeuNome";
+    if(it.type === "avatar"){
+      return '<img class="tf-av" src="/toolflix/assets/img/avatars/' + esc(it.file) + '" alt="" onerror="this.onerror=null;this.src=\'/toolflix/assets/img/avatars/' + BASE_AV + '\'">';
+    }
+    if(it.type === "frame"){
+      return '<div class="avatar-frame-wrap tf-fw"><img class="tf-av tf-av-sm" src="/toolflix/assets/img/avatars/' + BASE_AV + '" alt="">' +
+             '<img class="avatar-frame-img" src="/toolflix/assets/img/molduras/avatar-' + esc(it.frame) + '.png" alt="" onerror="this.remove()"></div>';
+    }
+    if(it.type === "color") return '<span class="tf-nick nc-' + esc(it.key) + '">' + esc(nick) + '</span>';
+    if(it.type === "badge") return '<span class="tf-emoji">' + esc(it.emoji) + '</span>';
+    if(it.type === "title") return '<span class="tf-titlepill">' + esc(it.text) + '</span>';
+    if(it.type === "xp")    return '<span class="tf-emoji">⚡</span>';
+    return "";
+  }
+
+  function noneCard(slot){
+    const e = (state.data && state.data.equipped) || {};
+    const val = slot === "frame" ? e.frame : e[slot];
+    const eq = !val || val === "none";
+    const icon = slot === "color" ? '<span class="tf-nick">' + esc(((loadUser() || {}).nick) || "SeuNome") + '</span>' : '<span class="tf-emoji">❌</span>';
+    return '<div class="tf-card' + (eq ? " eq" : "") + '" style="--rc:#9aa4b2">' +
+      '<div class="tf-prev">' + icon + '</div>' +
+      '<div class="tf-nm">' + NONE_LABEL[slot] + '</div><div class="tf-rar">—</div>' +
+      (eq ? '<div class="tf-own eq">Equipado ✓</div>'
+          : '<button class="tf-btn" data-act="equip" data-slot="' + slot + '" data-id="">Usar</button>') +
+      '</div>';
+  }
+
+  function cardHtml(it){
+    const eq = isEquipped(it);
+    const r = RARITY[it.rarity] || RARITY.common;
+    let action;
+    if(it.owned){
+      action = eq ? '<div class="tf-own eq">Equipado ✓</div>'
+                  : '<button class="tf-btn" data-act="equip" data-slot="' + esc(it.type) + '" data-id="' + esc(it.id) + '">Equipar</button>';
+    }else{
+      action = '<button class="tf-btn buy" data-act="buy" data-id="' + esc(it.id) + '">💰 ' + Number(it.price).toLocaleString("pt-BR") + '</button>';
+    }
+    return '<div class="tf-card' + (it.owned && state.tab === "shop" ? " owned" : "") + (eq ? " eq" : "") + '" style="--rc:' + r[1] + '">' +
+      '<div class="tf-prev">' + preview(it) + '</div>' +
+      '<div class="tf-nm">' + esc(it.name) + '</div>' +
+      '<div class="tf-rar">' + r[0] + '</div>' + action + '</div>';
+  }
+
+  function render(){
+    const body = $("tfShopBody");
+    const cats = $("tfCats");
+    if(!body || !cats) return;
+
+    document.querySelectorAll("#tfTabs button").forEach(function(b){
+      b.classList.toggle("on", b.dataset.tab === state.tab);
+    });
+
+    if(state.tab === "chal"){
+      cats.style.display = "none";
+      renderChal();
+      return;
+    }
+
+    if(!state.data){
+      cats.style.display = "none";
+      body.innerHTML = '<div class="tf-load">Não foi possível carregar a loja. Tente de novo em instantes.</div>';
+      return;
+    }
+
+    const list = CATS.filter(function(c){ return state.tab === "shop" || c.id !== "xp"; });
+    if(!list.some(function(c){ return c.id === state.cat; })) state.cat = "avatar";
+    cats.style.display = "flex";
+    cats.innerHTML = list.map(function(c){
+      return '<button data-cat="' + c.id + '" class="' + (c.id === state.cat ? "on" : "") + '">' + c.label + '</button>';
+    }).join("");
+
+    let items = state.data.items.filter(function(i){ return i.type === state.cat; });
+    if(state.tab === "inv") items = items.filter(function(i){ return i.owned; });
+
+    let html = "";
+    if(state.cat === "xp"){
+      const left = Math.max(0, (state.data.xpDailyCap || 0) - (state.data.xpBoughtToday || 0));
+      html += '<div class="tf-note">Compre XP pra subir de nível mais rápido. Limite diário: ' + (state.data.xpDailyCap || 0) +
+              ' XP (restam <b>' + left + '</b> hoje).</div>';
+    }else if(state.tab === "shop"){
+      html += '<div class="tf-note">Ganhe pontos nos 🎯 Desafios e troque aqui. Itens comprados ficam salvos no seu 🎒 Inventário.</div>';
+    }else{
+      html += '<div class="tf-note">Tudo que você comprou fica aqui pra sempre. Troque quando quiser, sem pagar de novo.</div>';
+    }
+
+    html += '<div class="tf-grid">';
+    if(state.tab === "inv" && NONE_LABEL[state.cat]) html += noneCard(state.cat);
+    html += items.map(cardHtml).join("");
+    html += '</div>';
+
+    if(state.tab === "inv" && !items.length && state.cat !== "avatar"){
+      html += '<div class="tf-empty">Você ainda não tem nada aqui. Passe na 🛍️ Loja!</div>';
+    }
+    body.innerHTML = html;
+  }
+
+  function renderChal(){
+    const body = $("tfShopBody");
+    const c = state.chal;
+    if(!c){
+      body.innerHTML = '<div class="tf-load">Carregando desafios...</div>';
+      return;
+    }
+    const groups = [
+      { p:"daily",  t:"📅 Diários",    s:"renovam todo dia" },
+      { p:"weekly", t:"🗓️ Semanais",   s:"renovam na segunda-feira" },
+      { p:"once",   t:"🏆 Conquistas", s:"valem uma vez só" }
+    ];
+    let html = '<div class="tf-streak">🔥 Sequência de login: <b>' + Number(c.streak || 0) + '</b> dia(s)' +
+               '<span> · 3 dias = +5, 7 dias = +15, 30 dias = +50 pontos por dia</span></div>';
+    groups.forEach(function(g){
+      const rows = c.challenges.filter(function(x){ return x.period === g.p; });
+      if(!rows.length) return;
+      html += '<div class="tf-gt">' + g.t + ' <small>' + g.s + '</small></div>';
+      rows.forEach(function(x){
+        const pct = Math.max(0, Math.min(100, Math.round((x.progress / x.need) * 100)));
+        let act;
+        if(x.claimed) act = '<div class="tf-own eq">✅ Resgatado</div>';
+        else if(x.claimable) act = '<button class="tf-btn buy" data-act="claim" data-id="' + esc(x.id) + '">Resgatar +' + x.reward + '</button>';
+        else act = '<div class="tf-own">+' + x.reward + ' 💰</div>';
+        html += '<div class="tf-ch' + (x.claimed ? " done" : "") + '">' +
+          '<div class="tf-ch-l"><div class="tf-ch-t">' + esc(x.title) + '</div><div class="tf-ch-d">' + esc(x.desc) + '</div>' +
+          '<div class="tf-bar"><i style="width:' + pct + '%"></i></div><div class="tf-ch-p">' + x.progress + '/' + x.need + '</div></div>' +
+          '<div class="tf-ch-r">' + act + '</div></div>';
+      });
+    });
+    body.innerHTML = html;
+  }
+
+  /* ---------- ações ---------- */
+  async function buy(id){
+    if(state.busy || !state.data) return;
+    const it = state.data.items.find(function(i){ return i.id === id; });
+    if(!it) return;
+    const have = Number(state.data.points || 0);
+    if(have < it.price){
+      showToast("Pontos insuficientes: faltam " + (it.price - have) + " 💰");
+      return;
+    }
+    if(!confirm('Comprar "' + it.name + '" por ' + it.price + " pontos?")) return;
+
+    state.busy = true;
+    const beforeLv = getLevelInfo(Number((loadUser() || {}).xp || 0)).level;
+    const r = await call("/api/shop/buy", { method:"POST", body: JSON.stringify({ id:id }) });
+    state.busy = false;
+
+    if(!r.ok){
+      showToast(errText(r.j));
+      await loadShop(); render();
+      return;
+    }
+
+    applyProfile(r.j.profile);
+    if(it.type === "xp"){
+      showToast("⚡ +" + it.amount + " XP!");
+      const afterLv = getLevelInfo(Number(r.j.profile.xp || 0)).level;
+      if(afterLv > beforeLv) triggerLevelUpFx(afterLv);
+    }else{
+      showToast("✅ " + it.name + " comprado! Toque em Equipar pra usar.");
+    }
+    await loadShop();
+    loadChal();
+    render();
+  }
+
+  async function equip(slot, id){
+    if(state.busy) return;
+    state.busy = true;
+    const r = await call("/api/shop/equip", { method:"POST", body: JSON.stringify({ slot:slot, id: id || null }) });
+    state.busy = false;
+    if(!r.ok){ showToast(errText(r.j)); return; }
+    applyProfile(r.j.profile);
+    showToast("✅ Equipado!");
+    await loadShop();
+    render();
+  }
+
+  async function claim(id){
+    if(state.busy) return;
+    state.busy = true;
+    const r = await call("/api/challenges/claim", { method:"POST", body: JSON.stringify({ id:id }) });
+    state.busy = false;
+    if(!r.ok){ showToast(errText(r.j)); await loadChal(); render(); return; }
+    setPoints(r.j.points);
+    showToast("💰 +" + r.j.reward + " pontos!");
+    await loadChal();
+    if(state.data) state.data.points = r.j.points;
+    render();
+  }
+
+  /* ---------- abrir / fechar ---------- */
+  async function openShop(tab, cat){
+    if(!getToken()){
+      showToast("Faça login para usar a loja.");
+      return;
+    }
+    try{ toggleUserMenu(true); }catch(e){}
+    state.tab = tab || "shop";
+    if(cat) state.cat = cat;
+    const m = $("tfShopModal");
+    if(!m) return;
+    m.style.display = "flex";
+    $("tfShopBody").innerHTML = '<div class="tf-load">Carregando...</div>';
+    await Promise.all([loadShop(), loadChal()]);
+    render();
+  }
+  window.tfOpenShop = openShop;
+
+  function closeShop(){
+    const m = $("tfShopModal");
+    if(m) m.style.display = "none";
+  }
+
+  /* ---------- login diário automático ---------- */
+  async function autoDailyLogin(){
+    const token = getToken();
+    const u = loadUser();
+    if(!token || !u || !u.nick) return;
+    const key = "tf_pts_login_" + u.nick + "_" + todayKey();
+    if(localStorage.getItem(key)) return;
+    localStorage.setItem(key, "1");
+    const r = await call("/api/challenges/claim", { method:"POST", body: JSON.stringify({ id:"daily_login" }) });
+    if(r.ok){
+      setPoints(r.j.points);
+      showToast("💰 +" + r.j.reward + " pontos (login diário" + (r.j.streak > 1 ? ", " + r.j.streak + " dias seguidos" : "") + ")");
+    }else if(r.status !== 409){
+      localStorage.removeItem(key);
+    }
+    loadChal();
+  }
+
+  /* ---------- ligações ---------- */
+  function wire(){
+    $("tfOpenShopBtn")?.addEventListener("click", function(){ openShop("shop"); });
+    $("tfOpenInvBtn")?.addEventListener("click",  function(){ openShop("inv", "avatar"); });
+    $("tfOpenChalBtn")?.addEventListener("click", function(){ openShop("chal"); });
+    $("tfShopClose")?.addEventListener("click", closeShop);
+    $("tfShopModal")?.addEventListener("click", function(e){ if(e.target && e.target.id === "tfShopModal") closeShop(); });
+    document.addEventListener("keydown", function(e){
+      if(e.key === "Escape"){
+        const m = $("tfShopModal");
+        if(m && m.style.display === "flex") closeShop();
+      }
+    });
+
+    $("tfTabs")?.addEventListener("click", function(e){
+      const b = e.target.closest("button[data-tab]");
+      if(!b) return;
+      state.tab = b.dataset.tab;
+      if(state.tab === "chal") loadChal().then(render); else render();
+    });
+    $("tfCats")?.addEventListener("click", function(e){
+      const b = e.target.closest("button[data-cat]");
+      if(!b) return;
+      state.cat = b.dataset.cat;
+      render();
+    });
+    $("tfShopBody")?.addEventListener("click", function(e){
+      const b = e.target.closest("button[data-act]");
+      if(!b) return;
+      const act = b.dataset.act;
+      if(act === "buy")   buy(b.dataset.id);
+      if(act === "equip") equip(b.dataset.slot, b.dataset.id);
+      if(act === "claim") claim(b.dataset.id);
+    });
+  }
+
+  // sempre que o perfil for carregado, atualiza os pontos e tenta o login diário
+  if(typeof fetchProfileMe === "function"){
+    const _fetchProfileMe = fetchProfileMe;
+    fetchProfileMe = async function(force){
+      const p = await _fetchProfileMe(force);
+      try{
+        if(p && p.points != null) setPoints(p.points);
+        if(p) setTimeout(autoDailyLogin, 600);
+      }catch(e){}
+      return p;
+    };
+  }
+
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", wire);
+  else wire();
+
+  window.addEventListener("load", function(){
+    setTimeout(function(){
+      if(getToken()){ fetchProfileMe(true); }
+    }, 1200);
   });
 })();
 </script>
