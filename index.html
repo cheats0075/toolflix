@@ -4383,6 +4383,42 @@ body.avatar-modal-open{
 .nc-neon{ color:#7dffea !important; text-shadow:0 0 6px #00ffd5, 0 0 14px #00ffd5; }
 .tf-badge{ font-size:13px; line-height:1; }
 .global-chat-title{ font-size:10px; opacity:.7; padding:0 4px; margin-top:-2px; }
+<style>
+/* ===== 🛍️ LOJA EM DESTAQUE (topo + tela inicial) ===== */
+@keyframes tfShopPulse{ 0%{ box-shadow:0 0 0 0 rgba(255,215,0,.55); } 70%{ box-shadow:0 0 0 12px rgba(255,215,0,0); } 100%{ box-shadow:0 0 0 0 rgba(255,215,0,0); } }
+.top-nav #tfShopTopBtn{
+  position:relative; flex:0 0 auto; display:inline-flex; align-items:center; gap:8px;
+  background:linear-gradient(135deg,#ffd700,#ff9d00) !important; color:#1a1200 !important;
+  border:1px solid rgba(255,230,120,.9) !important; font-weight:900 !important;
+  animation:tfShopPulse 2.4s infinite;
+}
+.top-nav #tfShopTopBtn:hover{ background:linear-gradient(135deg,#ffe14d,#ffae1a) !important; }
+#tfTopPts{ display:none; background:rgba(0,0,0,.78); color:#ffd43b; border-radius:999px; padding:2px 8px; font-size:11px; font-weight:900; }
+#tfTopDot{ display:none; position:absolute; top:-6px; right:-4px; background:#ff4d6d; color:#fff; font-size:10px; font-weight:900; min-width:18px; height:18px; line-height:18px; border-radius:999px; text-align:center; padding:0 4px; border:2px solid #111; }
+#tfShopBanner{
+  display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin:0 0 18px; padding:16px 20px; border-radius:24px;
+  border:1px solid rgba(255,215,0,.45);
+  background:radial-gradient(circle at top left, rgba(255,215,0,.20), transparent 42%), linear-gradient(120deg, rgba(42,32,6,.88), rgba(20,16,40,.92));
+  box-shadow:0 18px 50px rgba(0,0,0,.35), 0 0 30px rgba(255,200,0,.12);
+}
+#tfShopBanner .tfb-icon{ font-size:42px; line-height:1; filter:drop-shadow(0 4px 12px rgba(255,200,0,.45)); }
+#tfShopBanner .tfb-txt{ flex:1 1 260px; min-width:0; }
+#tfShopBanner .tfb-title{ font-size:20px; font-weight:1000; color:#ffd43b; letter-spacing:-.3px; }
+#tfShopBanner .tfb-sub{ font-size:13px; opacity:.85; margin-top:3px; line-height:1.45; }
+#tfShopBanner .tfb-actions{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+#tfBannerPts{ display:none; background:rgba(255,215,0,.14); border:1px solid rgba(255,215,0,.4); color:#ffd43b; padding:8px 14px; border-radius:999px; font-weight:900; font-size:13px; }
+#tfShopBanner button{ border:none; cursor:pointer; padding:11px 18px; border-radius:999px; font-weight:900; font-size:13px; font-family:inherit; }
+#tfBannerShopBtn{ background:linear-gradient(135deg,#ffd700,#ff9d00); color:#1a1200; }
+#tfBannerChalBtn{ background:rgba(255,255,255,.10); color:#fff; border:1px solid rgba(255,255,255,.18) !important; }
+#tfBannerShopBtn:hover, #tfBannerChalBtn:hover{ filter:brightness(1.12); transform:translateY(-1px); }
+#tfBannerChalN{ display:none; background:#ff4d6d; color:#fff; font-size:10px; min-width:16px; height:16px; line-height:16px; border-radius:999px; text-align:center; padding:0 4px; margin-left:4px; }
+@media (max-width:640px){
+  #tfShopBanner{ padding:14px; gap:12px; }
+  #tfShopBanner .tfb-icon{ font-size:34px; }
+  #tfShopBanner .tfb-actions{ width:100%; }
+  #tfShopBanner .tfb-actions button{ flex:1 1 auto; }
+}
+@media (prefers-reduced-motion:reduce){ .top-nav #tfShopTopBtn{ animation:none; } }
 </style>
 </head>
 <body class="theme-default">
@@ -4460,6 +4496,8 @@ body.avatar-modal-open{
       </button>
       <div class="topnav-brand" id="topnavLogo" onclick="location.reload()">ToolFlix</div>
 
+      <button class="nav-item" id="tfShopTopBtn" title="Loja ToolFlix">🛍️ Loja <span id="tfTopPts"></span><span id="tfTopDot"></span></button>
+
       <input type="text" id="searchBar" class="nav-item" placeholder="🔍 Buscar..." style="flex: 1; min-width: 100px; max-width: 220px; background: rgba(255,255,255,0.06); border: 1px solid var(--glass-border); padding: 8px 14px; border-radius: 999px; color: #fff; font-family: inherit; font-size: 13px; outline: none; transition: 0.3s;">
 
       <select id="themeSelect" class="nav-item" style="padding:8px 12px; font-size:12px;">
@@ -4534,18 +4572,31 @@ body.avatar-modal-open{
 
 
 
+    <section id="tfShopBanner" aria-label="Loja ToolFlix">
+      <div class="tfb-icon">🛍️</div>
+      <div class="tfb-txt">
+        <div class="tfb-title">Loja ToolFlix</div>
+        <div class="tfb-sub">Avatares, molduras, nomes coloridos, selos e XP. Cumpra desafios, ganhe pontos e troque por recompensas.</div>
+      </div>
+      <div class="tfb-actions">
+        <span id="tfBannerPts"></span>
+        <button id="tfBannerShopBtn">🛍️ Abrir loja</button>
+        <button id="tfBannerChalBtn">🎯 Desafios <span id="tfBannerChalN"></span></button>
+      </div>
+    </section>
+
     <section id="tfNeonHero" aria-label="Destaques ToolFlix">
       <div class="tf-hero-layout">
         <div class="tf-hero-panel tf-hero-content">
           <div class="tf-hero-kicker">ToolFlix Pro</div>
           <div class="tf-hero-title">Ganhe XP assistindo vídeos e usando o site</div>
-          <div class="tf-hero-sub">Clique nos vídeos do YouTube para ganhar XP, baixe conteúdos, troque temas, marque favoritos, suba de nível e desbloqueie troféus e novos avatares.</div>
+          <div class="tf-hero-sub">Clique nos vídeos do YouTube para ganhar XP, baixe conteúdos, troque temas, marque favoritos, suba de nível, desbloqueie troféus e troque seus pontos por avatares na loja.</div>
           <div class="tf-hero-tags">
             <span>🎬 YouTube + XP</span>
             <span>⬇️ Download + XP</span>
             <span>❤️ Favoritos</span>
             <span>🏆 Troféus</span>
-            <span>🧑‍🚀 Avatares por nível</span>
+            <span>🛍️ Loja de avatares</span>
           </div>
         </div>
 
@@ -11938,6 +11989,23 @@ document.addEventListener("DOMContentLoaded",()=>{
       const e = $(id);
       if(e) e.textContent = n.toLocaleString("pt-BR");
     });
+    const tp = $("tfTopPts"), bp = $("tfBannerPts");
+    if(tp){ tp.textContent = "💰 " + n.toLocaleString("pt-BR"); }
+    if(bp){ bp.textContent = "💰 " + n.toLocaleString("pt-BR") + " pontos"; }
+    syncLoggedUi();
+  }
+
+  // mostra pontos e avisos só pra quem está logado
+  function syncLoggedUi(){
+    const on = !!getToken();
+    const tp = $("tfTopPts"), bp = $("tfBannerPts");
+    if(tp) tp.style.display = on ? "inline-block" : "none";
+    if(bp) bp.style.display = on ? "inline-block" : "none";
+    if(!on){
+      ["tfTopDot","tfBannerChalN","tfChalBadge","tfChalDot"].forEach(function(id){
+        const e = $(id); if(e) e.style.display = "none";
+      });
+    }
   }
 
   // aplica no site o perfil devolvido pelo servidor (avatar, moldura, xp, pontos...)
@@ -11976,10 +12044,10 @@ document.addEventListener("DOMContentLoaded",()=>{
 
   function updateDot(c){
     const n = (c && c.challenges ? c.challenges : []).filter(function(x){ return x.claimable; }).length;
-    const b = $("tfChalBadge");
-    const d = $("tfChalDot");
-    if(b){ b.textContent = n ? String(n) : ""; b.style.display = n ? "inline-block" : "none"; }
-    if(d){ d.textContent = n ? String(n) : ""; d.style.display = n ? "inline-block" : "none"; }
+    ["tfChalBadge","tfChalDot","tfTopDot","tfBannerChalN"].forEach(function(id){
+      const e = $(id);
+      if(e){ e.textContent = n ? String(n) : ""; e.style.display = n ? "inline-block" : "none"; }
+    });
   }
 
   /* ---------- render ---------- */
@@ -12190,6 +12258,7 @@ document.addEventListener("DOMContentLoaded",()=>{
   async function openShop(tab, cat){
     if(!getToken()){
       showToast("Faça login para usar a loja.");
+      try{ openLogin("login"); }catch(e){}
       return;
     }
     try{ toggleUserMenu(true); }catch(e){}
@@ -12229,6 +12298,9 @@ document.addEventListener("DOMContentLoaded",()=>{
 
   /* ---------- ligações ---------- */
   function wire(){
+    $("tfShopTopBtn")?.addEventListener("click", function(){ openShop("shop"); });
+    $("tfBannerShopBtn")?.addEventListener("click", function(){ openShop("shop"); });
+    $("tfBannerChalBtn")?.addEventListener("click", function(){ openShop("chal"); });
     $("tfOpenShopBtn")?.addEventListener("click", function(){ openShop("shop"); });
     $("tfOpenInvBtn")?.addEventListener("click",  function(){ openShop("inv", "avatar"); });
     $("tfOpenChalBtn")?.addEventListener("click", function(){ openShop("chal"); });
@@ -12278,6 +12350,8 @@ document.addEventListener("DOMContentLoaded",()=>{
 
   if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", wire);
   else wire();
+  syncLoggedUi();
+  setInterval(syncLoggedUi, 2500);
 
   window.addEventListener("load", function(){
     setTimeout(function(){
