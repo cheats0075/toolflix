@@ -4406,11 +4406,8 @@ body.avatar-modal-open{
 #tfShopBanner .tfb-title{ font-size:20px; font-weight:1000; color:#ffd43b; letter-spacing:-.3px; }
 #tfShopBanner .tfb-sub{ font-size:13px; opacity:.85; margin-top:3px; line-height:1.45; }
 #tfShopBanner .tfb-actions{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
-#tfBannerPts{ display:none; background:rgba(255,215,0,.14); border:1px solid rgba(255,215,0,.4); color:#ffd43b; padding:8px 14px; border-radius:999px; font-weight:900; font-size:13px; }
+#tfBannerPts{ display:none; }
 #tfShopBanner button{ border:none; cursor:pointer; padding:11px 18px; border-radius:999px; font-weight:900; font-size:13px; font-family:inherit; }
-#tfBannerShopBtn{ background:linear-gradient(135deg,#ffd700,#ff9d00); color:#1a1200; }
-#tfBannerChalBtn{ background:rgba(255,255,255,.10); color:#fff; border:1px solid rgba(255,255,255,.18) !important; }
-#tfBannerShopBtn:hover, #tfBannerChalBtn:hover{ filter:brightness(1.12); transform:translateY(-1px); }
 #tfBannerChalN{ display:none; background:#ff4d6d; color:#fff; font-size:10px; min-width:16px; height:16px; line-height:16px; border-radius:999px; text-align:center; padding:0 4px; margin-left:4px; }
 @media (max-width:640px){
   #tfShopBanner{ padding:14px; gap:12px; }
@@ -4419,6 +4416,40 @@ body.avatar-modal-open{
   #tfShopBanner .tfb-actions button{ flex:1 1 auto; }
 }
 @media (prefers-reduced-motion:reduce){ .top-nav #tfShopTopBtn{ animation:none; } }
+</style>
+<style>
+/* ===== MENUS DO TOPO (Comunidade / Explorar) ===== */
+.tf-dd-btn{ position:relative; white-space:nowrap; }
+.tf-dd-btn .tf-caret{ opacity:.7; font-size:11px; margin-left:2px; }
+.tf-dd-btn.open{ background:rgba(124,160,255,.25) !important; border-color:rgba(124,160,255,.55) !important; }
+.tf-dd-btn.tf-has-new{ border-color:rgba(255,60,60,.55) !important; animation:chatGlowPulse 1.2s infinite ease-in-out; }
+#tfCommDot{ display:none; position:absolute; top:-7px; right:-5px; background:#ff3b3b; color:#fff; font-size:10px; font-weight:900; min-width:18px; height:18px; line-height:18px; border-radius:999px; text-align:center; padding:0 5px; box-shadow:0 0 12px rgba(255,0,0,.55); border:2px solid #0b0d1c; }
+.tf-menu{ position:fixed; z-index:100002; display:none; min-width:240px; max-width:min(320px,92vw); max-height:calc(100vh - 96px); overflow-y:auto; background:rgba(16,20,48,.98); border:1px solid rgba(120,160,255,.28); border-radius:16px; padding:8px; box-shadow:0 18px 50px rgba(0,0,0,.55); backdrop-filter:blur(14px); }
+.tf-menu.open{ display:block; }
+.tf-mh{ font-size:10px; font-weight:900; letter-spacing:.9px; text-transform:uppercase; color:rgba(190,205,255,.55); padding:10px 10px 4px; }
+.tf-menu .tf-mi{ display:flex; align-items:center; gap:8px; width:100%; box-sizing:border-box; text-align:left; background:transparent; border:none; color:#e8ebff; padding:10px 12px; border-radius:10px; font-size:13px; font-weight:700; cursor:pointer; position:relative; font-family:inherit; }
+.tf-menu .tf-mi:hover{ background:rgba(120,160,255,.15); }
+.tf-menu .tf-info{ cursor:default; font-weight:600; opacity:.85; }
+.tf-menu .tf-info:hover{ background:transparent; }
+.tf-menu .online-pill{ background:transparent; border:none; box-shadow:none; border-radius:10px; padding:10px 12px; transform:none; justify-content:flex-start; }
+.tf-menu .online-pill:hover{ background:rgba(120,160,255,.15); transform:none; }
+.tf-menu .tf-row{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding:6px 12px; font-size:13px; font-weight:700; color:#e8ebff; }
+.tf-menu #themeSelect{ min-height:36px !important; padding:6px 10px !important; font-size:12px !important; border-radius:10px !important; flex:1; max-width:160px; }
+.tf-menu #solicitarTokenBtn{ color:#ffd54a; }
+.tf-menu #globalChatBadge, .tf-menu #chatBadge, .tf-menu [data-master-badge]{ top:50% !important; right:10px !important; transform:translateY(-50%) !important; animation:none !important; }
+
+/* ===== ATALHOS DA TELA INICIAL ===== */
+#tfQuickTiles{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin:0 0 18px; }
+.tf-tile{ position:relative; display:flex; flex-direction:column; align-items:flex-start; gap:2px; text-align:left; padding:14px 16px; border-radius:20px; cursor:pointer; color:#fff; font-family:inherit; background:linear-gradient(135deg, rgba(40,50,110,.38), rgba(20,26,64,.5)); border:1px solid rgba(100,140,255,.22); transition:.2s; }
+.tf-tile:hover{ transform:translateY(-2px); border-color:rgba(100,140,255,.45); box-shadow:0 12px 30px rgba(0,0,0,.3); }
+.tf-tile .tf-tile-ico{ font-size:26px; line-height:1; margin-bottom:6px; }
+.tf-tile b{ font-size:15px; font-weight:900; }
+.tf-tile small{ font-size:12px; opacity:.75; }
+.tf-tile-gold{ background:linear-gradient(135deg, rgba(255,200,0,.22), rgba(255,140,0,.12)); border-color:rgba(255,215,0,.6); box-shadow:0 0 24px rgba(255,200,0,.12); }
+.tf-tile-gold b{ color:#ffd43b; }
+.tf-tile #tfBannerPts{ position:absolute; top:12px; right:12px; background:rgba(0,0,0,.55); color:#ffd43b; border-radius:999px; padding:3px 10px; font-size:11px; font-weight:900; }
+.tf-tile #tfBannerChalN{ display:none; background:#ff4d6d; color:#fff; font-size:10px; min-width:16px; height:16px; line-height:16px; border-radius:999px; text-align:center; padding:0 4px; margin-left:4px; }
+@media (max-width:760px){ #tfQuickTiles{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; } .tf-tile{ padding:12px 14px; } }
 </style>
 </head>
 <body class="theme-default">
@@ -4496,51 +4527,15 @@ body.avatar-modal-open{
       </button>
       <div class="topnav-brand" id="topnavLogo" onclick="location.reload()">ToolFlix</div>
 
-      <button class="nav-item" id="tfShopTopBtn" title="Loja ToolFlix">🛍️ Loja <span id="tfTopPts"></span><span id="tfTopDot"></span></button>
-
       <input type="text" id="searchBar" class="nav-item" placeholder="🔍 Buscar..." style="flex: 1; min-width: 100px; max-width: 220px; background: rgba(255,255,255,0.06); border: 1px solid var(--glass-border); padding: 8px 14px; border-radius: 999px; color: #fff; font-family: inherit; font-size: 13px; outline: none; transition: 0.3s;">
 
-      <select id="themeSelect" class="nav-item" style="padding:8px 12px; font-size:12px;">
-        <option value="default">🎭 Temas</option>
-        <option value="gow">God of War⚔️</option>
-        <option value="dbz">Dragon Ball🐉</option>
-        <option value="mk">💎 MK🥷</option>
-        <option value="gta">💎 GTA SA🚒</option>
-        <option value="gtav">💎 GTA V🚓</option>
-        <option value="cod">💎 COD🪖</option>
-        <option value="re">💎 Resident Evil👮</option>
-        <option value="cyberPunk">💎 CyberPunk🔫</option>
-        <option value="mario">💎 Mario🍄</option>
-        <option value="zelda">💎 Zelda🗡️</option>
-        <option value="spiderman">💎 Spiderman🕷️</option>
-        <option value="fortnite">💎 Fortnite🎮</option>
-		  <option value="naruto">💎 Naruto⏳</option>
-		  <option value="anime">💎 Animee⛩️</option>
-      </select>
+      <button class="nav-item tf-dd-btn" id="tfCommBtn" data-menu="tfCommMenu" aria-haspopup="true" aria-expanded="false">👥 Comunidade <span class="tf-caret">▾</span><span id="tfCommDot"></span></button>
+      <button class="nav-item tf-dd-btn" id="tfExploreBtn" data-menu="tfExploreMenu" aria-haspopup="true" aria-expanded="false">🧭 Explorar <span class="tf-caret">▾</span></button>
 
-      <button id="chatToggleBtn" class="nav-item">💬 Chat</button>
-      <button id="globalChatBtn" class="nav-item">🎮 Global</button>
-	  <button id="masterChatsTopBtn" class="nav-item"
-  onclick="openMasterChatsTop()"
-  style="display:none;">
-  📨 Chats
-</button>
+      <button class="nav-item" id="tfShopTopBtn" title="Loja ToolFlix">🛍️ Loja <span id="tfTopPts"></span><span id="tfTopDot"></span></button>
+      <button class="nav-item" id="premiumTriggerBtn" style="font-size:12px;">💎 Premium</button>
 
-      <div id="visitorCounter" class="nav-item" style="display:none; cursor:default; user-select:none;">👀 Visitante <span id="visitorCounterNum">0</span></div>
-
-      <button class="nav-item" id="sortBtn">🔃 Ordem</button>
-      <button class="nav-item" id="favFiltroBtn">❤️ Favoritos</button>
-      <button class="nav-item" id="trophyTopBtn" onclick="openAchFromTop()" style="background: linear-gradient(135deg, rgba(255,215,0,0.15), rgba(255,140,0,0.1)); border-color: rgba(255,215,0,0.3);">🏆 Conquistas <span id="trophyTopCount"></span></button>
-      <button class="nav-item" id="rankingTopBtn" onclick="openRankingTop()" style="background: linear-gradient(135deg, rgba(0,229,255,0.15), rgba(180,76,255,0.12)); border-color: rgba(0,229,255,0.3);">📊 Ranking</button>
-
-      <div class="online-pill" id="onlinePillBtn" onclick="openPresence()">
-        <span class="dot"></span>
-        <span id="onlinePillCount">0</span> Online
-      </div>
-
-      <button class="nav-item" id="viewModeBtn">📱 Grade</button>
-      <button class="nav-item" id="adminBtn">⚙️ Admin</button>
-	        <!-- ===== ÁREA DO USUÁRIO (GAME) ===== -->
+      <!-- ===== ÁREA DO USUÁRIO (GAME) ===== -->
       <div id="userArea" class="nav-item" role="button" tabindex="0" aria-label="Abrir menu do perfil, avatar e conquistas" style="display:flex; align-items:center; gap:10px; position:relative; cursor:pointer;" title="Abrir menu do perfil">
         <span id="userNick">Entrar</span>
         <div class="xpBar">
@@ -4561,28 +4556,84 @@ body.avatar-modal-open{
           <button class="userMenuItem" id="logoutBtn">🚪 Sair</button>
         </div>
       </div>
-
-      <button class="nav-item" id="premiumTriggerBtn" style="font-size:12px;">💎 Premium</button>
-      <button class="nav-item" id="solicitarTokenBtn"
-        onclick="window.open('https://www.youtube.com/watch?v=FbHaSemn5NI','_blank')"
-        style="background:#f1c40f; color:#000; font-size:11px; padding:8px 12px;">
-        🎁 Token
-      </button>
     </div>
 
-
-
-    <section id="tfShopBanner" aria-label="Loja ToolFlix">
-      <div class="tfb-icon">🛍️</div>
-      <div class="tfb-txt">
-        <div class="tfb-title">Loja ToolFlix</div>
-        <div class="tfb-sub">Avatares, molduras, nomes coloridos, selos e XP. Cumpra desafios, ganhe pontos e troque por recompensas.</div>
+    <!-- ===== MENUS DO TOPO (os botões antigos continuam aqui dentro, com os mesmos ids) ===== -->
+    <div class="tf-menu" id="tfCommMenu" role="menu" aria-label="Comunidade">
+      <div class="tf-mh">Conversas</div>
+      <button id="globalChatBtn" class="tf-mi">💬 Bate papo</button>
+      <button id="chatToggleBtn" class="tf-mi">🛟 Suporte</button>
+      <button id="masterChatsTopBtn" class="tf-mi"
+  onclick="openMasterChatsTop()"
+  style="display:none;">
+  📨 Chats
+</button>
+      <div class="tf-mh">Agora no site</div>
+      <div id="tfCommInfo">
+        <div class="online-pill tf-mi" id="onlinePillBtn" onclick="openPresence()">
+        <span class="dot"></span>
+        <span id="onlinePillCount">0</span> Online
       </div>
-      <div class="tfb-actions">
+        <div id="visitorCounter" class="tf-mi tf-info" style="display:none; cursor:default; user-select:none;">👀 Visitante <span id="visitorCounterNum">0</span></div>
+      </div>
+    </div>
+
+    <div class="tf-menu" id="tfExploreMenu" role="menu" aria-label="Explorar">
+      <div class="tf-mh">Jogos</div>
+      <button class="tf-mi" id="sortBtn">🔃 Ordem</button>
+      <button class="tf-mi" id="favFiltroBtn">❤️ Favoritos</button>
+      <button class="tf-mi" id="viewModeBtn">📱 Grade</button>
+      <div class="tf-row"><span>🎭 Tema</span><select id="themeSelect" >
+        <option value="default">🎭 Temas</option>
+        <option value="gow">God of War⚔️</option>
+        <option value="dbz">Dragon Ball🐉</option>
+        <option value="mk">💎 MK🥷</option>
+        <option value="gta">💎 GTA SA🚒</option>
+        <option value="gtav">💎 GTA V🚓</option>
+        <option value="cod">💎 COD🪖</option>
+        <option value="re">💎 Resident Evil👮</option>
+        <option value="cyberPunk">💎 CyberPunk🔫</option>
+        <option value="mario">💎 Mario🍄</option>
+        <option value="zelda">💎 Zelda🗡️</option>
+        <option value="spiderman">💎 Spiderman🕷️</option>
+        <option value="fortnite">💎 Fortnite🎮</option>
+		  <option value="naruto">💎 Naruto⏳</option>
+		  <option value="anime">💎 Animee⛩️</option>
+      </select></div>
+      <div class="tf-mh">Seu progresso</div>
+      <button class="tf-mi" id="trophyTopBtn" onclick="openAchFromTop()">🏆 Conquistas <span id="trophyTopCount"></span></button>
+      <button class="tf-mi" id="rankingTopBtn" onclick="openRankingTop()">📊 Ranking</button>
+      <div class="tf-mh">Mais</div>
+      <button class="tf-mi" id="solicitarTokenBtn"
+        onclick="window.open('https://www.youtube.com/watch?v=FbHaSemn5NI','_blank')"
+       >
+        🎁 Token
+      </button>
+      <button class="tf-mi" id="adminBtn">⚙️ Admin</button>
+    </div>
+
+    <section id="tfQuickTiles" aria-label="Atalhos">
+      <button class="tf-tile tf-tile-gold" id="tfBannerShopBtn" type="button">
+        <span class="tf-tile-ico">🛍️</span>
+        <b>Loja</b>
+        <small>Troque pontos por itens</small>
         <span id="tfBannerPts"></span>
-        <button id="tfBannerShopBtn">🛍️ Abrir loja</button>
-        <button id="tfBannerChalBtn">🎯 Desafios <span id="tfBannerChalN"></span></button>
-      </div>
+      </button>
+      <button class="tf-tile" id="tfBannerChalBtn" type="button">
+        <span class="tf-tile-ico">🎯</span>
+        <b>Desafios <span id="tfBannerChalN"></span></b>
+        <small>Ganhe pontos todo dia</small>
+      </button>
+      <button class="tf-tile" id="tfTileAch" type="button" onclick="openAchFromTop()">
+        <span class="tf-tile-ico">🏆</span>
+        <b>Conquistas</b>
+        <small id="tfTileAchSub">Veja seus troféus</small>
+      </button>
+      <button class="tf-tile" id="tfTileRank" type="button" onclick="openRankingTop()">
+        <span class="tf-tile-ico">📊</span>
+        <b>Ranking</b>
+        <small>Veja sua posição</small>
+      </button>
     </section>
 
     <section id="tfNeonHero" aria-label="Destaques ToolFlix">
@@ -4953,7 +5004,7 @@ body.avatar-modal-open{
         <div class="gc-head-left">
           <div class="gc-head-icon">🎮</div>
           <div>
-            <strong id="globalChatTitle">Chat ToolFlix</strong>
+            <strong id="globalChatTitle">Bate papo</strong>
             <div class="gc-head-sub">Converse com a comunidade</div>
           </div>
         </div>
@@ -9598,28 +9649,28 @@ document.addEventListener("DOMContentLoaded", function(){
   }
 
   function ensureTopChip(){
-    const userArea = document.getElementById("userArea");
-    if(!userArea) return null;
+    const menuBox = document.getElementById("userMenuBox");
+    if(!menuBox) return null;
     let chip = document.getElementById("welcomeTopMsg");
     if(!chip){
-      chip = document.createElement("span");
+      chip = document.createElement("div");
       chip.id = "welcomeTopMsg";
-      chip.style.cssText = "font-size:12px; opacity:.78; margin-left:8px; white-space:nowrap;";
-      userArea.appendChild(chip);
+      chip.style.cssText = "font-size:12px; opacity:.8; padding:6px 10px 8px; white-space:nowrap;";
+      menuBox.insertBefore(chip, menuBox.firstChild);
     }
     return chip;
   }
 
   function ensureViewsEl(){
     // tenta colocar na top-nav (perto dos botões)
-    const top = document.querySelector(".top-nav");
+    const top = document.getElementById("tfCommInfo") || document.querySelector(".top-nav");
     if(!top) return null;
     let el = document.getElementById("viewsLive");
     if(!el){
       el = document.createElement("div");
       el.id = "viewsLive";
-      el.className = "nav-item";
-      el.style.cssText = "opacity:.85; font-size:12px; padding:10px 12px; border-radius:999px; border:1px solid rgba(255,255,255,.08); background:rgba(255,255,255,.04);";
+      el.className = "tf-mi tf-info";
+      el.style.cssText = "font-size:12px;";
       el.innerHTML = "👀 Carregando...";
       top.appendChild(el);
     }
@@ -10129,7 +10180,7 @@ document.addEventListener("DOMContentLoaded", function(){
     const list = Array.isArray(data?.messages) ? data.messages : [];
     updateGlobalMentionUsers(list);
     if(!list.length){
-      box.innerHTML = '<div class="global-chat-empty">Ainda não há mensagens no chat global.</div>';
+      box.innerHTML = '<div class="global-chat-empty">Ainda não há mensagens no bate papo.</div>';
       return;
     }
     box.innerHTML = list.map(globalChatRowHtml).join("");
@@ -12358,6 +12409,118 @@ document.addEventListener("DOMContentLoaded",()=>{
       if(getToken()){ fetchProfileMe(true); }
     }, 1200);
   });
+})();
+</script>
+
+<script>
+/* =====================================================
+   MENUS DO TOPO (Comunidade / Explorar) + AVISOS DE MENSAGENS
+   Os botões antigos continuam existindo dentro dos menus, com os mesmos ids.
+===================================================== */
+(function(){
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+
+  // menus ficam direto no <body> pra não serem cortados pela barra do topo
+  ["tfCommMenu","tfExploreMenu"].forEach(function(id){
+    const m = $(id);
+    if(m && m.parentNode !== document.body) document.body.appendChild(m);
+  });
+
+  function closeAll(){
+    document.querySelectorAll(".tf-menu.open").forEach(function(m){ m.classList.remove("open"); });
+    document.querySelectorAll(".tf-dd-btn.open").forEach(function(b){
+      b.classList.remove("open");
+      b.setAttribute("aria-expanded","false");
+    });
+  }
+
+  function openMenu(btn){
+    const menu = $(btn.dataset.menu);
+    if(!menu) return;
+    closeAll();
+    try{ if(typeof toggleUserMenu === "function") toggleUserMenu(true); }catch(e){}
+    menu.classList.add("open");
+    btn.classList.add("open");
+    btn.setAttribute("aria-expanded","true");
+    const r = btn.getBoundingClientRect();
+    const w = menu.offsetWidth;
+    const left = Math.max(8, Math.min(r.left, window.innerWidth - w - 8));
+    menu.style.left = left + "px";
+    menu.style.top = (r.bottom + 8) + "px";
+  }
+
+  document.querySelectorAll(".tf-dd-btn").forEach(function(btn){
+    btn.addEventListener("click", function(e){
+      e.stopPropagation();
+      if(btn.classList.contains("open")) closeAll(); else openMenu(btn);
+    });
+  });
+
+  // clicou num item (botão) -> fecha o menu depois que a ação do botão rodar
+  document.querySelectorAll(".tf-menu").forEach(function(menu){
+    menu.addEventListener("click", function(e){
+      if(e.target.closest("select")) return;
+      if(e.target.closest("button, .online-pill")) setTimeout(closeAll, 0);
+    });
+  });
+
+  document.addEventListener("click", function(e){
+    if(!e.target.closest(".tf-menu") && !e.target.closest(".tf-dd-btn")) closeAll();
+  });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape") closeAll(); });
+  window.addEventListener("resize", closeAll);
+  window.addEventListener("scroll", closeAll, { passive:true });
+
+  /* ---------- avisos: soma das mensagens novas aparece no botão Comunidade ---------- */
+  function num(txt){
+    const m = String(txt || "").match(/\d+/);
+    return m ? Number(m[0]) : 1;
+  }
+  function shown(el){
+    return !!el && el.style.display !== "none" && String(el.textContent || "").trim() !== "";
+  }
+  function unreadTotal(){
+    let n = 0;
+    const chat = $("chatToggleBtn"), chatBadge = $("chatBadge");
+    if(chat){
+      if(shown(chatBadge)) n += num(chatBadge.textContent);
+      else if(chat.classList.contains("chat-has-new")) n += 1;
+    }
+    const g = $("globalChatBtn"), gBadge = $("globalChatBadge");
+    if(g){
+      if(shown(gBadge)) n += num(gBadge.textContent);
+      else if(g.classList.contains("has-new")) n += 1;
+    }
+    const mdot = document.querySelector('#masterChatsTopBtn [data-master-badge="1"]');
+    if(mdot && mdot.style.display !== "none") n += 1;
+    return n;
+  }
+  function syncDot(){
+    const n = unreadTotal();
+    const dot = $("tfCommDot"), btn = $("tfCommBtn");
+    if(dot){
+      dot.textContent = n > 9 ? "9+" : String(n);
+      dot.style.display = n > 0 ? "inline-block" : "none";
+    }
+    if(btn) btn.classList.toggle("tf-has-new", n > 0);
+  }
+
+  const obs = new MutationObserver(syncDot);
+  ["chatToggleBtn","globalChatBtn","masterChatsTopBtn"].forEach(function(id){
+    const b = $(id);
+    if(b) obs.observe(b, { attributes:true, childList:true, subtree:true, characterData:true, attributeFilter:["class","style"] });
+  });
+  setInterval(syncDot, 3000);
+  syncDot();
+
+  /* ---------- atalhos da tela inicial ---------- */
+  function syncTiles(){
+    const c = $("trophyTopCount"), sub = $("tfTileAchSub");
+    if(c && sub && String(c.textContent || "").trim()) sub.textContent = "Troféus: " + c.textContent.trim();
+  }
+  setInterval(syncTiles, 3000);
+  syncTiles();
 })();
 </script>
 
