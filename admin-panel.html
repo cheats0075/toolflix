@@ -412,6 +412,7 @@
       <button class="tab-btn active" onclick="showTab('premium')" id="tab-premium">💎 Premium</button>
       <button class="tab-btn" onclick="showTab('senha')" id="tab-senha">🔐 Senhas</button>
       <button class="tab-btn" onclick="showTab('xp')" id="tab-xp">⭐ XP</button>
+      <button class="tab-btn" onclick="showTab('pontos')" id="tab-pontos">💰 Pontos</button>
     </div>
     <div class="topbar-right">
       <div class="api-badge" id="apiBadge"></div>
@@ -583,6 +584,81 @@
     </div>
   </div>
 
+  <!-- ===== PONTOS (Loja) ===== -->
+  <div class="page" id="page-pontos">
+    <div class="page-header">
+      <div class="page-title">Gerenciar Pontos</div>
+    </div>
+
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:22px 24px;margin-bottom:20px;">
+      <div style="font-weight:700;margin-bottom:6px;">Buscar usuário</div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:16px;">Os pontos são usados pelos jogadores pra comprar itens na loja do site. Só quem tem a chave de admin consegue dar pontos.</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nick</label>
+          <input type="text" id="pontosNick" placeholder="ex: Srgokucheats" onkeydown="if(event.key==='Enter')buscarPontos()">
+        </div>
+        <div style="display:flex;align-items:flex-end;">
+          <button class="btn btn-primary" onclick="buscarPontos()">Buscar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="xp-result-card" id="pontosResultCard">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+        <div>
+          <div class="xp-nick" id="pontosResultNick"></div>
+          <div class="xp-info">
+            <div class="xp-stat">Pontos atuais<strong id="pontosResultPts"></strong></div>
+            <div class="xp-stat">Nível<strong id="pontosResultLevel"></strong></div>
+            <div class="xp-stat">Premium<strong id="pontosResultPremium"></strong></div>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-ghost btn-sm" onclick="darPontos(50)">+50</button>
+          <button class="btn btn-ghost btn-sm" onclick="darPontos(100)">+100</button>
+          <button class="btn btn-ghost btn-sm" onclick="darPontos(500)">+500</button>
+          <button class="btn btn-ghost btn-sm" onclick="darPontos(1000)">+1000</button>
+        </div>
+      </div>
+
+      <hr style="border:none;border-top:1px solid var(--border);margin:18px 0;">
+
+      <div style="font-size:11px;color:var(--muted);margin-bottom:8px;">DAR UMA QUANTIDADE PERSONALIZADA</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Quantidade</label>
+          <input type="number" id="pontosCustom" placeholder="ex: 250" min="1" onkeydown="if(event.key==='Enter')darPontosCustom()">
+        </div>
+        <div style="display:flex;align-items:flex-end;">
+          <button class="btn btn-green" onclick="darPontosCustom()">+ Dar pontos</button>
+        </div>
+      </div>
+
+      <div style="font-weight:700;margin:18px 0 14px;">Definir saldo manualmente</div>
+      <div class="form-row" style="margin-bottom:0;">
+        <div class="form-group">
+          <label>Novo saldo</label>
+          <input type="number" id="pontosManual" placeholder="ex: 500" min="0">
+        </div>
+        <div style="display:flex;align-items:flex-end;gap:8px;">
+          <button class="btn btn-primary" onclick="setPontosManual()">Salvar</button>
+          <button class="btn btn-danger btn-sm" onclick="confirmarZerarPontos()">Zerar pontos</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="pontosHistoryWrap" style="display:none;">
+      <div style="font-weight:700;font-size:13px;color:var(--muted);margin-bottom:10px;">HISTÓRICO DE ALTERAÇÕES (sessão)</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Nick</th><th>Ação</th><th>Antes</th><th>Depois</th><th>Horário</th></tr></thead>
+          <tbody id="pontosHistoryTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
 </div>
 
 <script>
@@ -591,6 +667,8 @@ let API_URL = "";
 let ADMIN_KEY = "";
 let xpCurrentUser = null;
 let xpHistory = [];
+let pontosCurrentUser = null;
+let pontosHistory = [];
 
 // ===== AUTH =====
 async function doLogin(){
@@ -1022,6 +1100,100 @@ function renderXPHistory(){
       <td class="mono" style="color:var(--muted)">${h.antes.toLocaleString("pt-BR")}</td>
       <td class="mono" style="color:var(--green)">${h.depois.toLocaleString("pt-BR")}</td>
       <td style="font-size:12px;color:var(--muted)">${h.hora}</td>
+    </tr>`).join("");
+}
+
+// ===== PONTOS (Loja) =====
+function escHtml(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+async function buscarPontos(){
+  const nick = document.getElementById("pontosNick").value.trim();
+  if(!nick) return;
+  try {
+    const d = await api(`/api/admin/find-user-by-nick?nick=${encodeURIComponent(nick)}`);
+    if(!d.ok){
+      toast(d.error === "ADMIN_OR_MASTER_REQUIRED" ? "Sem permissão (chave de admin inválida)." : "Usuário não encontrado.", "error");
+      return;
+    }
+    pontosCurrentUser = d.user;
+    renderPontosCard();
+  } catch(e){ toast("Erro de conexão.", "error"); }
+}
+
+function renderPontosCard(){
+  if(!pontosCurrentUser) return;
+  const u = pontosCurrentUser;
+  document.getElementById("pontosResultCard").classList.add("visible");
+  document.getElementById("pontosResultNick").textContent = u.nick;
+  document.getElementById("pontosResultPts").textContent = Number(u.points||0).toLocaleString("pt-BR") + " 💰";
+  document.getElementById("pontosResultLevel").textContent = "Nível " + calcLevel(u.xp);
+  document.getElementById("pontosResultPremium").textContent = u.premium ? "✓ Sim" : "Não";
+}
+
+async function darPontos(amount){
+  await salvarPontos({ add: amount }, `+${amount} pontos`);
+}
+
+async function darPontosCustom(){
+  const amount = Math.trunc(Number(document.getElementById("pontosCustom").value));
+  if(!amount || amount <= 0){ toast("Valor inválido.", "error"); return; }
+  await salvarPontos({ add: amount }, `+${amount} pontos`);
+  document.getElementById("pontosCustom").value = "";
+}
+
+async function setPontosManual(){
+  const raw = document.getElementById("pontosManual").value.trim();
+  const val = Math.trunc(Number(raw));
+  if(raw === "" || isNaN(val) || val < 0){ toast("Valor inválido.", "error"); return; }
+  if(!pontosCurrentUser) return;
+  if(!confirm(`Definir o saldo de ${pontosCurrentUser.nick} para ${val} pontos?`)) return;
+  await salvarPontos({ points: val }, `Definido para ${val}`);
+  document.getElementById("pontosManual").value = "";
+}
+
+async function confirmarZerarPontos(){
+  if(!pontosCurrentUser) return;
+  if(!confirm(`Zerar os pontos de ${pontosCurrentUser.nick}?`)) return;
+  await salvarPontos({ points: 0 }, "Pontos zerados");
+}
+
+async function salvarPontos(valores, acao){
+  if(!pontosCurrentUser) return;
+  const antes = Number(pontosCurrentUser.points||0);
+  try {
+    const d = await api("/api/admin/set-points", {
+      method: "POST",
+      body: JSON.stringify({ nick: pontosCurrentUser.nick, ...valores })
+    });
+    if(d.ok){
+      const depois = Number(d.user.points||0);
+      pontosHistory.unshift({
+        nick: pontosCurrentUser.nick, acao, antes, depois,
+        hora: new Date().toLocaleTimeString("pt-BR")
+      });
+      pontosCurrentUser.points = depois;
+      renderPontosCard();
+      renderPontosHistory();
+      toast(`Pontos de ${pontosCurrentUser.nick}: ${depois.toLocaleString("pt-BR")}`, "success");
+    } else {
+      const map = { USER_NOT_FOUND:"Usuário não encontrado.", ADMIN_OR_MASTER_REQUIRED:"Sem permissão (chave de admin inválida).", INVALID_POINTS:"Valor inválido." };
+      toast("Erro: " + (map[d.error] || d.error || "desconhecido"), "error");
+    }
+  } catch(e){ toast("Erro de conexão.", "error"); }
+}
+
+function renderPontosHistory(){
+  if(!pontosHistory.length) return;
+  document.getElementById("pontosHistoryWrap").style.display = "block";
+  document.getElementById("pontosHistoryTable").innerHTML = pontosHistory.map(h => `
+    <tr>
+      <td><strong>${escHtml(h.nick)}</strong></td>
+      <td>${escHtml(h.acao)}</td>
+      <td class="mono" style="color:var(--muted)">${h.antes.toLocaleString("pt-BR")}</td>
+      <td class="mono" style="color:var(--green)">${h.depois.toLocaleString("pt-BR")}</td>
+      <td style="font-size:12px;color:var(--muted)">${escHtml(h.hora)}</td>
     </tr>`).join("");
 }
 </script>
