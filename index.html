@@ -4480,6 +4480,13 @@ body.avatar-modal-open{
 @media (prefers-reduced-motion:reduce){ .top-nav #tfShopTopBtn{ animation:none; } }
 </style>
 <style>
+/* pill de online FORA do menu, direto na barra do topo */
+#onlineTopBtn{ display:flex; align-items:center; gap:6px; white-space:nowrap; }
+#onlineTopBtn .ot-dot{ width:8px; height:8px; border-radius:50%; background:#4cd964; box-shadow:0 0 8px rgba(76,217,100,.9); animation:onlinePulse 2s ease-in-out infinite; }
+#onlineTopBtn .ot-count{ font-weight:900; color:#4cd964; }
+#onlineTopBtn:hover{ border-color:rgba(76,217,100,.5) !important; background:rgba(76,217,100,.1) !important; }
+@media (max-width:900px){ #onlineTopBtn .ot-label{ display:none; } }
+
 /* ===== MENUS DO TOPO (Comunidade / Explorar) ===== */
 .tf-dd-btn{ position:relative; white-space:nowrap; }
 .tf-dd-btn .tf-caret{ opacity:.7; font-size:11px; margin-left:2px; }
@@ -4592,6 +4599,7 @@ body.avatar-modal-open{
       <input type="text" id="searchBar" class="nav-item" placeholder="🔍 Buscar..." style="flex: 1; min-width: 100px; max-width: 220px; background: rgba(255,255,255,0.06); border: 1px solid var(--glass-border); padding: 8px 14px; border-radius: 999px; color: #fff; font-family: inherit; font-size: 13px; outline: none; transition: 0.3s;">
 
       <button class="nav-item tf-dd-btn" id="tfCommBtn" data-menu="tfCommMenu" aria-haspopup="true" aria-expanded="false">👥 Comunidade <span class="tf-caret">▾</span><span id="tfCommDot"></span></button>
+      <button class="nav-item" id="onlineTopBtn" title="Clique para ver quem está online" onclick="openPresence()"><span class="ot-dot"></span><span class="ot-count" id="onlineTopCount">0</span>&nbsp;<span class="ot-label">online</span></button>
       <button class="nav-item tf-dd-btn" id="tfExploreBtn" data-menu="tfExploreMenu" aria-haspopup="true" aria-expanded="false">🧭 Explorar <span class="tf-caret">▾</span></button>
 
       <button class="nav-item" id="tfShopTopBtn" title="Loja ToolFlix">🛍️ Loja <span id="tfTopPts"></span><span id="tfTopDot"></span></button>
@@ -4632,10 +4640,6 @@ body.avatar-modal-open{
 </button>
       <div class="tf-mh">Agora no site</div>
       <div id="tfCommInfo">
-        <div class="online-pill tf-mi" id="onlinePillBtn" onclick="openPresence()">
-        <span class="dot"></span>
-        <span id="onlinePillCount">0</span> Online
-      </div>
         <div id="visitorCounter" class="tf-mi tf-info" style="display:none; cursor:default; user-select:none;">👀 Visitante <span id="visitorCounterNum">0</span></div>
       </div>
     </div>
@@ -9973,6 +9977,8 @@ document.addEventListener("DOMContentLoaded", function(){
     onlineCountEl.textContent = String(totalOnline);
     if(glassCountEl) glassCountEl.textContent = String(totalOnline);
     if(pillCountEl) pillCountEl.textContent = String(totalOnline);
+    const topCountEl = document.getElementById("onlineTopCount");
+    if(topCountEl) topCountEl.textContent = String(totalOnline);
 
     if(online.length){
       onlineListEl.innerHTML = online.map((item, idx) => presenceCardHtml(item, idx)).join("");
@@ -10039,7 +10045,7 @@ document.addEventListener("DOMContentLoaded", function(){
   }
 
   function presenceItemKey(item, idx){
-    const nick = String(item?.nick || "").trim().toLowerCase();
+    const nick = String(item?.nick || item?.name || "").trim().toLowerCase();
     if(nick) return "u:" + nick;
     const stable = String(item?.id || item?.visitor_id || item?.session_id || item?.key || "").trim();
     return "g:" + (stable || ("idx-" + idx));
@@ -10101,22 +10107,33 @@ document.addEventListener("DOMContentLoaded", function(){
     }, 4500);
   }
 
+  let presenceToastCount = 0;
+
   function notifyNewOnline(online){
     const me = myPresenceNick();
     const currentKeys = new Set();
     online.forEach((item, idx)=> currentKeys.add(presenceItemKey(item, idx)));
 
+    if(window.__presenceDebug){
+      console.log("[presence] online agora:", online.map((it, i)=> formatPresenceName(it, i)).join(", ") || "(vazio)");
+    }
+
     if(lastOnlineKeys !== null){
       online.forEach((item, idx)=>{
         const key = presenceItemKey(item, idx);
         if(!lastOnlineKeys.has(key)){
-          const nick = String(item?.nick || "").trim().toLowerCase();
+          const nick = String(item?.nick || item?.name || "").trim().toLowerCase();
           if(nick && nick === me) return; // não avisa de si mesmo
+          presenceToastCount++;
+          if(window.__presenceDebug) console.log("[presence] TOAST disparado:", formatPresenceName(item, idx), "| total:", presenceToastCount);
           showPresenceToast(item, idx);
         }
       });
+    } else if(window.__presenceDebug){
+      console.log("[presence] baseline inicial:", currentKeys.size, "online (sem toast no 1º load)");
     }
     lastOnlineKeys = currentKeys;
+    window.__presence = { lastKeys: Array.from(currentKeys), toastCount: presenceToastCount, lastRefresh: Date.now() };
   }
 
   function openPresence(){
@@ -10151,7 +10168,17 @@ document.addEventListener("DOMContentLoaded", function(){
     setInterval(hitPresence, 60000);
     setInterval(refreshPresence, 20000);
 
+    // quando a aba volta a ficar visível, atualiza na hora
+    // (navegador congela/throttla setInterval em aba em 2º plano)
+    document.addEventListener("visibilitychange", function(){
+      if(document.visibilityState === "visible"){
+        hitPresence();
+        refreshPresence();
+      }
+    });
+
     window.openPresence = openPresence;
+    window.__presenceDebug = false;
   });
 
   /* ===== GLOBAL CHAT ===== */
