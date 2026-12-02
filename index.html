@@ -2450,13 +2450,6 @@ select optgroup{
 
     .global-chat-row{ position:relative; max-width:min(86%,620px); margin-top:12px; padding:0; animation:none; gap:10px; }
     .global-chat-row.gc-new{ animation:chatFadeIn .3s cubic-bezier(.16,1,.3,1); }
-    .global-chat-row.gc-cont{ margin-top:2px; }
-    .global-chat-row.gc-cont .avatar-frame-wrap{ visibility:hidden; }
-    .global-chat-row.gc-cont .global-chat-head,
-    .global-chat-row.gc-cont .global-chat-title{ display:none; }
-    .global-chat-row.own .avatar-frame-wrap,
-    .global-chat-row.own .global-chat-head,
-    .global-chat-row.own .global-chat-title{ display:none; }
     .global-chat-body{ position:relative; gap:3px; }
     .global-chat-head{ gap:6px; padding:0 2px; }
     .gc-lv{ font-size:10px; font-weight:800; padding:1px 7px; border-radius:999px; color:rgba(255,255,255,.65); background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.08); }
@@ -2478,8 +2471,6 @@ select optgroup{
     .global-chat-row.own .global-chat-quote strong{ color:#fff; }
     .global-chat-bubble.deleted{ background:transparent; border:1px dashed rgba(255,255,255,.12); }
     .global-chat-meta{ font-size:10px; color:rgba(255,255,255,.32); padding:0 3px; }
-    .global-chat-row.gc-cont .global-chat-meta{ display:none; }
-    .global-chat-row.gc-cont:hover .global-chat-meta{ display:block; }
 
     /* barra de ações flutuante (aparece ao passar o mouse; no celular, ao tocar na mensagem) */
     .global-chat-actions{
@@ -10552,8 +10543,7 @@ document.addEventListener("DOMContentLoaded", function(){
         box.insertBefore(sep, row);
         prevDay = dayKey; newDay = true;
       }
-      const cont = !!prev && !newDay && prev.author === author && ts >= prev.ts && (ts - prev.ts) < 5*60*1000;
-      row.classList.toggle("gc-cont", cont);
+      row.classList.remove("gc-cont");
       prev = { author: author, ts: ts };
     });
   }
