@@ -2431,6 +2431,121 @@ select optgroup{
     .global-chat-mention{ color:#b48aff; font-weight:1000; background:rgba(180,76,255,.12); border-radius:6px; padding:1px 5px; }
     @media(max-width:640px){ #globalMentionBox{ right:16px; bottom:78px; } #globalChatForm{ flex-direction:column; align-items:stretch; } #globalChatSend{ width:100%; border-radius:999px; } }
 
+    /* ===== CHAT 2.0 (visual moderno) ===== */
+    #globalChatOverlay .gc-modal{
+      width:min(820px,96vw); height:min(760px,90vh); height:min(760px,90dvh); margin:3vh auto 0;
+      border-radius:24px; background:#0b0c12; border:1px solid rgba(255,255,255,.07);
+    }
+    #globalChatOverlay .gc-head{ padding:14px 20px; }
+    #globalChatOverlay .gc-head::before{ animation:none; opacity:.75; }
+    .gc-head-icon{ animation:none !important; width:40px; height:40px; border-radius:13px; }
+    .gc-head-sub{ display:flex; align-items:center; gap:6px; }
+    .gc-live-dot{ width:7px; height:7px; border-radius:50%; background:#34d399; box-shadow:0 0 0 0 rgba(52,211,153,.6); animation:gcLive 2s infinite; flex-shrink:0; }
+    @keyframes gcLive{ 0%{ box-shadow:0 0 0 0 rgba(52,211,153,.55); } 70%{ box-shadow:0 0 0 7px rgba(52,211,153,0); } 100%{ box-shadow:0 0 0 0 rgba(52,211,153,0); } }
+
+    .gc-msgwrap{ position:relative; flex:1; min-height:0; display:flex; flex-direction:column; }
+    #globalChatMessages{ min-height:0; padding:16px 18px 10px; gap:0; scroll-behavior:auto; overscroll-behavior:contain; }
+    .gc-day{ align-self:center; margin:16px 0 8px; padding:3px 12px; border-radius:999px; font-size:11px; font-weight:700; color:rgba(255,255,255,.5); background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.06); }
+    .gc-day:first-child{ margin-top:4px; }
+
+    .global-chat-row{ position:relative; max-width:min(86%,620px); margin-top:12px; padding:0; animation:none; gap:10px; }
+    .global-chat-row.gc-new{ animation:chatFadeIn .3s cubic-bezier(.16,1,.3,1); }
+    .global-chat-row.gc-cont{ margin-top:2px; }
+    .global-chat-row.gc-cont .avatar-frame-wrap{ visibility:hidden; }
+    .global-chat-row.gc-cont .global-chat-head,
+    .global-chat-row.gc-cont .global-chat-title{ display:none; }
+    .global-chat-row.own .avatar-frame-wrap,
+    .global-chat-row.own .global-chat-head,
+    .global-chat-row.own .global-chat-title{ display:none; }
+    .global-chat-body{ position:relative; gap:3px; }
+    .global-chat-head{ gap:6px; padding:0 2px; }
+    .gc-lv{ font-size:10px; font-weight:800; padding:1px 7px; border-radius:999px; color:rgba(255,255,255,.65); background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.08); }
+    .global-chat-bubble{
+      padding:9px 14px; border-radius:18px; border-top-left-radius:18px; border-bottom-left-radius:18px;
+      background:rgba(255,255,255,.07); border:none; box-shadow:none; backdrop-filter:none;
+      color:rgba(255,255,255,.93); line-height:1.45;
+    }
+    .global-chat-row:not(.gc-cont) .global-chat-bubble{ border-top-left-radius:6px; }
+    .global-chat-bubble:hover{ background:rgba(255,255,255,.09); box-shadow:none; border:none; }
+    .global-chat-row.own .global-chat-bubble{
+      background:linear-gradient(135deg,#7c3aed,#6366f1); color:#fff; border:none;
+      border-radius:18px; box-shadow:0 6px 18px rgba(99,102,241,.25);
+    }
+    .global-chat-row:not(.gc-cont).own .global-chat-bubble{ border-top-right-radius:6px; }
+    .global-chat-row.own .global-chat-bubble:hover{ background:linear-gradient(135deg,#8b4cf8,#6f72f3); border:none; }
+    .global-chat-row.own .global-chat-mention{ background:rgba(255,255,255,.2); color:#fff; }
+    .global-chat-row.own .global-chat-quote{ background:rgba(0,0,0,.2); border-left-color:rgba(255,255,255,.7); color:rgba(255,255,255,.9); }
+    .global-chat-row.own .global-chat-quote strong{ color:#fff; }
+    .global-chat-bubble.deleted{ background:transparent; border:1px dashed rgba(255,255,255,.12); }
+    .global-chat-meta{ font-size:10px; color:rgba(255,255,255,.32); padding:0 3px; }
+    .global-chat-row.gc-cont .global-chat-meta{ display:none; }
+    .global-chat-row.gc-cont:hover .global-chat-meta{ display:block; }
+
+    /* barra de ações flutuante (aparece ao passar o mouse; no celular, ao tocar na mensagem) */
+    .global-chat-actions{
+      position:absolute; top:0; right:6px; transform:translateY(-70%); z-index:6;
+      display:flex; gap:2px; padding:3px; flex-wrap:nowrap; align-items:center;
+      background:#161824; border:1px solid rgba(255,255,255,.1); border-radius:999px;
+      box-shadow:0 6px 18px rgba(0,0,0,.45);
+      opacity:0; pointer-events:none; transition:opacity .15s ease;
+    }
+    .global-chat-row.own .global-chat-actions{ right:auto; left:6px; justify-content:flex-start; }
+    .global-chat-row:hover .global-chat-actions,
+    .global-chat-row.gc-tools .global-chat-actions{ opacity:1; transform:translateY(-70%); pointer-events:auto; }
+    .global-chat-reply-btn,.global-chat-delete-btn{ padding:4px 10px; font-size:11px; border:none; background:transparent; white-space:nowrap; }
+    .global-chat-reply-btn:hover{ background:rgba(180,76,255,.2); transform:none; box-shadow:none; }
+    .global-chat-delete-btn:hover{ background:rgba(255,60,60,.2); transform:none; box-shadow:none; }
+
+    .global-chat-empty{ margin:auto; opacity:.5; }
+
+    /* botão "ir para o fim" */
+    #gcScrollDown{
+      position:absolute; left:50%; bottom:12px; transform:translate(-50%,10px); z-index:7;
+      display:flex; align-items:center; gap:6px; padding:8px 14px; border-radius:999px; border:1px solid rgba(255,255,255,.12);
+      background:#171923; color:#fff; font-weight:800; font-size:12px; cursor:pointer;
+      box-shadow:0 8px 22px rgba(0,0,0,.5); opacity:0; pointer-events:none; transition:opacity .2s ease, transform .2s ease, background .2s ease;
+    }
+    #gcScrollDown b{ font-weight:800; }
+    #gcScrollDown b:empty{ display:none; }
+    #gcScrollDown.show{ opacity:1; transform:translate(-50%,0); pointer-events:auto; }
+    #gcScrollDown.has-new{ background:linear-gradient(135deg,#7c3aed,#6366f1); border-color:transparent; }
+
+    /* composer */
+    #globalChatComposer{ padding:10px 16px 14px; }
+    #globalChatForm{ display:flex; flex-direction:row; align-items:flex-end; gap:10px; }
+    .gc-inputwrap{
+      flex:1; display:flex; align-items:flex-end; gap:4px; padding:4px 8px 4px 4px; min-width:0;
+      background:rgba(255,255,255,.05); border:1.5px solid rgba(255,255,255,.08); border-radius:26px; transition:border-color .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .gc-inputwrap:focus-within{ border-color:rgba(180,76,255,.5); background:rgba(255,255,255,.07); box-shadow:0 0 0 4px rgba(180,76,255,.1); }
+    #globalChatInput, #globalChatInput:focus{ background:transparent; border:none; box-shadow:none; border-radius:0; min-height:38px; padding:9px 6px; flex:1; min-width:0; }
+    #globalChatEmoteBtn{ width:38px; min-width:38px; height:38px; border:none; background:transparent; font-size:20px; border-radius:50%; }
+    #globalChatEmoteBtn:hover{ background:rgba(180,76,255,.2); transform:scale(1.08); }
+    #globalChatSend{ width:46px; min-width:46px; height:46px; padding:0; border-radius:50%; display:grid; place-items:center; flex-shrink:0; }
+    #globalChatSend::before{ display:none; }
+    #globalChatHint{ margin-top:8px; }
+    #globalMentionBox{ left:16px; right:16px; bottom:76px; }
+
+    #globalChatEmotePicker{ display:none; padding:10px; gap:8px; max-height:190px; border-radius:16px; background:#11131d; }
+    #globalChatEmotePicker.open{ display:grid; grid-template-columns:repeat(auto-fill,minmax(58px,1fr)); }
+    .gcep-item{ width:100%; height:58px; display:grid; place-items:center; padding:0; }
+    .gcep-item .tf-emote-gif{ width:40px; height:40px; }
+
+    @media(max-width:640px){
+      #globalChatOverlay .gc-modal{ width:100vw; height:100vh; height:100dvh; margin:0; border-radius:0; border:none; }
+      #globalChatMessages{ padding:12px 12px 8px; }
+      .global-chat-row{ max-width:92%; }
+      #globalChatComposer{ padding:8px 12px calc(10px + env(safe-area-inset-bottom, 0px)); }
+      #globalChatForm{ flex-direction:row; align-items:flex-end; }
+      #globalChatSend{ width:46px; border-radius:50%; }
+      #globalMentionBox{ right:12px; left:12px; bottom:70px; }
+      #globalChatHint span:first-child{ display:none; }
+      #globalChatHint{ justify-content:flex-end; }
+    }
+    @media (prefers-reduced-motion: reduce){
+      .global-chat-row.gc-new, .gc-live-dot{ animation:none; }
+    }
+
 
     #profileModal{
       z-index: 300000 !important;
@@ -5104,23 +5219,28 @@ body.avatar-modal-open{
           <div class="gc-head-icon">🎮</div>
           <div>
             <strong id="globalChatTitle">Bate papo</strong>
-            <div class="gc-head-sub">Converse com a comunidade</div>
+            <div class="gc-head-sub"><span class="gc-live-dot"></span>Ao vivo · converse com a comunidade</div>
           </div>
         </div>
         <button id="globalChatClose" type="button" aria-label="Fechar">✕</button>
       </div>
-      <div id="globalChatMessages"></div>
+      <div class="gc-msgwrap">
+        <div id="globalChatMessages"></div>
+        <button id="gcScrollDown" type="button" aria-label="Ir para as mensagens mais recentes">↓ <b></b></button>
+      </div>
       <div id="globalChatComposer">
         <div id="globalReplyPreview"><strong></strong><span></span><button id="globalReplyCancel" type="button">×</button></div>
         <div id="globalMentionBox"></div>
         <div id="globalChatEmotePicker"></div>
         <form id="globalChatForm">
-          <button id="globalChatEmoteBtn" type="button" title="Emojis gigantes (compre na loja 😂)">😂</button>
-          <textarea id="globalChatInput" maxlength="200" placeholder="Escreva algo para a comunidade..." rows="1"></textarea>
-          <button id="globalChatSend" type="submit">Enviar</button>
+          <div class="gc-inputwrap">
+            <button id="globalChatEmoteBtn" type="button" title="Emojis gigantes (compre na loja 😂)">😂</button>
+            <textarea id="globalChatInput" maxlength="200" placeholder="Escreva uma mensagem..." rows="1"></textarea>
+          </div>
+          <button id="globalChatSend" type="submit" aria-label="Enviar mensagem"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M3.4 20.4l17.45-7.48a1 1 0 000-1.84L3.4 3.6a.993.993 0 00-1.39.91L2 9.12c0 .5.37.93.87.99L17 12 2.87 13.88c-.5.07-.87.5-.87 1l.01 4.61c0 .71.73 1.2 1.39.91z"/></svg></button>
         </form>
         <div id="globalChatHint">
-          <span>Nick + nível aparecem automaticamente.</span>
+          <span>Enter envia · Shift+Enter quebra linha</span>
           <span><span id="globalChatCount">0</span>/200</span>
         </div>
       </div>
@@ -10375,7 +10495,7 @@ document.addEventListener("DOMContentLoaded", function(){
     const frameHtml = frameSrc ? `<img class="avatar-frame-img" src="${escapeHtml(frameSrc)}" alt="" onerror="this.remove();">` : "";
     const quoteHtml = (!deleted && parsed.reply) ? `<div class="global-chat-quote"><strong>↪ ${escapeHtml(parsed.reply.nick)}</strong><span>${escapeHtml(parsed.reply.text)}</span></div>` : "";
     return `
-      <div class="global-chat-row ${own ? "own" : ""}" data-global-chat-id="${escapeHtml(String(msg?.id || ""))}">
+      <div class="global-chat-row ${own ? "own" : ""}" data-global-chat-id="${escapeHtml(String(msg?.id || ""))}" data-author="${escapeHtml(String(msg?.nick || "").trim().toLowerCase())}" data-ts="${Number(msg?.created_at || 0)}" data-del="${deleted ? 1 : 0}">
         <div class="avatar-frame-wrap">
           <img class="global-chat-avatar ${getAvatarClass(msg?.level)}" data-profile-nick="${escapeHtml(String(msg?.nick || ""))}" src="${escapeHtml(avatar)}" alt="Avatar" onerror="this.onerror=null;this.src='/toolflix/assets/img/avatars/level-1-1.webp';">
           ${frameHtml}
@@ -10383,7 +10503,7 @@ document.addEventListener("DOMContentLoaded", function(){
         <div class="global-chat-body">
           <div class="global-chat-head">
             ${msg?.badgeEmoji ? `<span class="tf-badge">${escapeHtml(String(msg.badgeEmoji))}</span>` : ""}
-            <div class="global-chat-name ${escapeHtml(String(msg?.nameClass || ""))}" data-profile-nick="${escapeHtml(String(msg?.nick || ""))}">${escapeHtml(formatGlobalAuthor(msg))}</div>
+            <div class="global-chat-name ${escapeHtml(String(msg?.nameClass || ""))}" data-profile-nick="${escapeHtml(String(msg?.nick || ""))}">${escapeHtml(String(msg?.nick || "Usuário"))}</div>${msg?.is_guest ? "" : `<span class="gc-lv">Nv ${Number(msg?.level || 1)}</span>`}
           </div>
           ${msg?.titleText ? `<div class="global-chat-title">${escapeHtml(String(msg.titleText))}</div>` : ""}
           ${msg?.big_emoji && !deleted ? `<div class="gc-bigemoji">${window.tfEmoteHtmlByChar(msg.big_emoji)}</div>` : ""}
@@ -10395,17 +10515,136 @@ document.addEventListener("DOMContentLoaded", function(){
     `;
   }
 
+  // ===== Chat 2.0: render incremental (não refaz tudo a cada atualização; GIFs não reiniciam) =====
+  let gcUnseen = 0;
+
+  function gcMeKey(){
+    try{
+      const auth = (typeof loadAuth === "function") ? loadAuth() : null;
+      const user = (typeof loadUser === "function") ? loadUser() : null;
+      return String(auth?.nick || user?.nick || "").trim().toLowerCase();
+    }catch(e){ return ""; }
+  }
+
+  function gcDayLabel(ts){
+    const d = new Date(Number(ts || 0));
+    if(isNaN(d.getTime())) return "";
+    const t = new Date(); const y = new Date(); y.setDate(t.getDate() - 1);
+    const same = (a,b)=> a.getFullYear()===b.getFullYear() && a.getMonth()===b.getMonth() && a.getDate()===b.getDate();
+    if(same(d,t)) return "Hoje";
+    if(same(d,y)) return "Ontem";
+    return d.toLocaleDateString("pt-BR", { day:"2-digit", month:"long", year:"numeric" });
+  }
+
+  // agrupa mensagens seguidas do mesmo autor e coloca os separadores de dia
+  function gcDecorate(box){
+    box.querySelectorAll(".gc-day").forEach(n => n.remove());
+    let prev = null, prevDay = "";
+    box.querySelectorAll(".global-chat-row").forEach(function(row){
+      const ts = Number(row.getAttribute("data-ts") || 0);
+      const author = row.getAttribute("data-author") || "";
+      const dayKey = ts ? new Date(ts).toDateString() : "";
+      let newDay = false;
+      if(dayKey && dayKey !== prevDay){
+        const sep = document.createElement("div");
+        sep.className = "gc-day";
+        sep.innerHTML = "<span>" + escapeHtml(gcDayLabel(ts)) + "</span>";
+        box.insertBefore(sep, row);
+        prevDay = dayKey; newDay = true;
+      }
+      const cont = !!prev && !newDay && prev.author === author && ts >= prev.ts && (ts - prev.ts) < 5*60*1000;
+      row.classList.toggle("gc-cont", cont);
+      prev = { author: author, ts: ts };
+    });
+  }
+
+  function gcUpdateScrollBtn(){
+    const box = document.getElementById("globalChatMessages");
+    const btn = document.getElementById("gcScrollDown");
+    if(!box || !btn) return;
+    const far = (box.scrollHeight - box.scrollTop - box.clientHeight) > 160;
+    if(!far) gcUnseen = 0;
+    btn.classList.toggle("show", far);
+    btn.classList.toggle("has-new", gcUnseen > 0);
+    const b = btn.querySelector("b");
+    if(b) b.textContent = gcUnseen ? (gcUnseen + (gcUnseen === 1 ? " nova" : " novas")) : "";
+  }
+
+  function gcMakeRow(msg){
+    const t = document.createElement("template");
+    t.innerHTML = globalChatRowHtml(msg).trim();
+    return t.content.firstElementChild;
+  }
+
   function renderGlobalChat(data){
     const box = document.getElementById("globalChatMessages");
     if(!box) return;
     const list = Array.isArray(data?.messages) ? data.messages : [];
     updateGlobalMentionUsers(list);
     if(!list.length){
-      box.innerHTML = '<div class="global-chat-empty">Ainda não há mensagens no bate papo.</div>';
+      box.innerHTML = '<div class="global-chat-empty">Ainda não há mensagens no bate papo.<br>Seja o primeiro a falar!</div>';
+      box.removeAttribute("data-sig");
       return;
     }
-    box.innerHTML = list.map(globalChatRowHtml).join("");
+    const sig = gcMeKey() + "|" + (isMasterGlobalChatAdmin() ? 1 : 0);
+    const rows = {};
+    box.querySelectorAll(".global-chat-row").forEach(r => { rows[r.getAttribute("data-global-chat-id")] = r; });
+    const ids = list.map(m => String(m?.id || ""));
+    const hasRows = Object.keys(rows).length > 0;
+    const firstNew = ids.findIndex(id => !rows[id]);
+    const lastOld = ids.map(id => !!rows[id]).lastIndexOf(true);
+    const broken = ids.some(id => !id) || box.getAttribute("data-sig") !== sig || !hasRows || (firstNew !== -1 && lastOld !== -1 && firstNew < lastOld);
+
+    if(broken){
+      box.innerHTML = list.map(globalChatRowHtml).join("");
+      box.setAttribute("data-sig", sig);
+      gcDecorate(box);
+      return;
+    }
+
+    const near = (box.scrollHeight - box.scrollTop - box.clientHeight) < 120;
+    const idset = new Set(ids);
+    Object.keys(rows).forEach(id => { if(!idset.has(id)) rows[id].remove(); });
+    let added = 0;
+    list.forEach(function(msg, idx){
+      const id = ids[idx];
+      const row = rows[id];
+      if(row){
+        const wasDel = row.getAttribute("data-del") === "1";
+        if(wasDel !== !!msg?.deleted){ const nr = gcMakeRow(msg); row.replaceWith(nr); }
+      }else{
+        const nr = gcMakeRow(msg);
+        nr.classList.add("gc-new");
+        box.appendChild(nr);
+        added++;
+      }
+    });
+    gcDecorate(box);
+    if(added && !near && window.__globalChatOpen) gcUnseen += added;
   }
+
+  (function gcWire(){
+    function init(){
+      const box = document.getElementById("globalChatMessages");
+      const btn = document.getElementById("gcScrollDown");
+      if(!box) return;
+      box.addEventListener("scroll", gcUpdateScrollBtn, { passive:true });
+      btn?.addEventListener("click", function(){
+        gcUnseen = 0;
+        box.scrollTo({ top: box.scrollHeight, behavior: "smooth" });
+        setTimeout(gcUpdateScrollBtn, 350);
+      });
+      // celular: tocar na mensagem mostra/esconde a barra de ações (responder/apagar)
+      box.addEventListener("click", function(e){
+        if(!window.matchMedia || !window.matchMedia("(hover: none)").matches) return;
+        const row = e.target.closest(".global-chat-row");
+        const onBubble = !!e.target.closest(".global-chat-bubble");
+        box.querySelectorAll(".gc-tools").forEach(r => { if(r !== row || !onBubble) r.classList.remove("gc-tools"); });
+        if(row && onBubble && !e.target.closest("[data-profile-nick],[data-global-reply-id],[data-global-delete-id]")) row.classList.toggle("gc-tools");
+      });
+    }
+    if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+  })();
 
   window.__globalChatOpen = false;
   window.__globalLastSeenCount = Number(localStorage.getItem("toolflix_global_last_seen") || 0);
@@ -10455,6 +10694,7 @@ document.addEventListener("DOMContentLoaded", function(){
           if(shouldScroll) box.scrollTop = box.scrollHeight;
           else box.scrollTop = prevScrollTop;
         }
+        gcUpdateScrollBtn();
 
         if(!window.__globalChatOpen && newCount > window.__globalLastSeenCount){
           const diff = newCount - window.__globalLastSeenCount;
