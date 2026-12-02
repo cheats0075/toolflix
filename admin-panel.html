@@ -413,6 +413,7 @@
       <button class="tab-btn" onclick="showTab('senha')" id="tab-senha">🔐 Senhas</button>
       <button class="tab-btn" onclick="showTab('xp')" id="tab-xp">⭐ XP</button>
       <button class="tab-btn" onclick="showTab('pontos')" id="tab-pontos">💰 Pontos</button>
+      <button class="tab-btn" onclick="showTab('presentes')" id="tab-presentes">🎁 Presentes</button>
     </div>
     <div class="topbar-right">
       <div class="api-badge" id="apiBadge"></div>
@@ -659,6 +660,31 @@
     </div>
   </div>
 
+  <!-- ===== PRESENTES (Loja) ===== -->
+  <div class="page" id="page-presentes">
+    <div class="page-header">
+      <div class="page-title">Presentes <small id="presentesCount"></small></div>
+      <button class="btn btn-ghost btn-sm" onclick="loadPresentes()">⟳ Atualizar</button>
+    </div>
+
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:18px 22px;margin-bottom:20px;">
+      <div style="font-size:12px;color:var(--muted);margin-bottom:12px;">Registro de todos os presentes enviados entre jogadores na loja (os 200 mais recentes). Digite um nick para filtrar por quem deu ou quem recebeu.</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Filtrar por nick</label>
+          <input type="text" id="presentesFiltro" placeholder="ex: Srgokucheats" oninput="renderPresentes()">
+        </div>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Data</th><th>De</th><th>Para</th><th>Item</th><th>Preço</th><th>Mensagem</th><th>Visto</th></tr></thead>
+        <tbody id="presentesTable"><tr><td colspan="7"><div class="empty-state"><div class="icon">🎁</div><p>Abra a aba para carregar.</p></div></td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
 </div>
 
 <script>
@@ -765,6 +791,7 @@ function showTab(tab){
   document.querySelectorAll(".tab-btn").forEach(b=>b.classList.remove("active"));
   document.getElementById("page-"+tab).classList.add("active");
   document.getElementById("tab-"+tab).classList.add("active");
+  if(tab === "presentes") loadPresentes();
 }
 
 // ===== PREMIUM =====
@@ -1194,6 +1221,45 @@ function renderPontosHistory(){
       <td class="mono" style="color:var(--muted)">${h.antes.toLocaleString("pt-BR")}</td>
       <td class="mono" style="color:var(--green)">${h.depois.toLocaleString("pt-BR")}</td>
       <td style="font-size:12px;color:var(--muted)">${escHtml(h.hora)}</td>
+    </tr>`).join("");
+}
+// ===== PRESENTES (Loja) =====
+let presentesList = [];
+
+async function loadPresentes(){
+  document.getElementById("presentesTable").innerHTML = `<tr><td colspan="7" class="loading"><span class="spin">⟳</span> Carregando...</td></tr>`;
+  try {
+    const d = await api("/api/admin/gifts?limit=200");
+    if(!d.ok){
+      toast(d.error === "ADMIN_OR_MASTER_REQUIRED" ? "Sem permissão (chave de admin inválida)." : "Erro ao carregar presentes.", "error");
+      document.getElementById("presentesTable").innerHTML = `<tr><td colspan="7" style="color:var(--red);padding:20px">Erro ao carregar. Confira se o servidor já foi atualizado.</td></tr>`;
+      return;
+    }
+    presentesList = d.gifts || [];
+    renderPresentes();
+  } catch(e){
+    toast("Erro de conexão.", "error");
+    document.getElementById("presentesTable").innerHTML = `<tr><td colspan="7" style="color:var(--red);padding:20px">Erro de conexão.</td></tr>`;
+  }
+}
+
+function renderPresentes(){
+  const q = (document.getElementById("presentesFiltro").value || "").trim().toLowerCase();
+  const list = presentesList.filter(g => !q || String(g.from).toLowerCase().includes(q) || String(g.to).toLowerCase().includes(q));
+  document.getElementById("presentesCount").textContent = presentesList.length ? `(${list.length} de ${presentesList.length})` : "";
+  if(!list.length){
+    document.getElementById("presentesTable").innerHTML = `<tr><td colspan="7"><div class="empty-state"><div class="icon">🎁</div><p>${presentesList.length ? "Nenhum presente com esse nick." : "Nenhum presente enviado ainda."}</p></div></td></tr>`;
+    return;
+  }
+  document.getElementById("presentesTable").innerHTML = list.map(g => `
+    <tr>
+      <td style="font-size:12px;color:var(--muted)">${escHtml(fmtDate(g.created_at))}</td>
+      <td><strong>${escHtml(g.from)}</strong></td>
+      <td><strong>${escHtml(g.to)}</strong></td>
+      <td>${escHtml(g.item_name)}</td>
+      <td class="mono">${Number(g.price||0).toLocaleString("pt-BR")} 💰</td>
+      <td style="font-size:12px;max-width:260px;word-break:break-word">${g.message ? escHtml(g.message) : "—"}</td>
+      <td>${g.seen ? "✓" : "—"}</td>
     </tr>`).join("");
 }
 </script>
