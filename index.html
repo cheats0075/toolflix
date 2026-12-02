@@ -4545,6 +4545,32 @@ body.avatar-modal-open{
 .tf-btn{ border:none; cursor:pointer; padding:7px 12px; border-radius:999px; font-weight:900; font-size:12px; background:rgba(255,255,255,.12); color:#fff; margin-top:auto; }
 .tf-btn:hover{ background:rgba(255,255,255,.2); }
 .tf-btn.buy{ background:linear-gradient(90deg,#ffd700,#ffb700); color:#111; }
+.tf-gift{ border:1px dashed rgba(255,255,255,.28); background:transparent; color:#fff; cursor:pointer; padding:5px 10px; border-radius:999px; font-weight:800; font-size:11px; opacity:.85; transition:.15s; }
+.tf-gift:hover{ opacity:1; background:rgba(255,105,180,.16); border-color:rgba(255,105,180,.6); }
+#tfGiftModal, #tfGiftInbox{ position:fixed; inset:0; z-index:300500; display:none; align-items:center; justify-content:center; padding:16px; background:rgba(0,0,0,.72); backdrop-filter:blur(6px); }
+#tfGiftModal.open, #tfGiftInbox.open{ display:flex; }
+.tfg-box{ width:min(420px,94vw); max-height:92vh; overflow:auto; background:#12141f; border:1px solid rgba(255,255,255,.1); border-radius:22px; padding:20px; text-align:left; box-shadow:0 30px 80px rgba(0,0,0,.7); }
+.tfg-box h3{ margin:0 0 12px; font-size:20px; color:#ffd43b; }
+.tfg-item{ display:flex; align-items:center; gap:12px; padding:10px 12px; border-radius:14px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.08); margin-bottom:12px; }
+.tfg-item .tf-prev{ height:56px; width:64px; flex:0 0 64px; }
+.tfg-item small{ opacity:.75; }
+.tfg-lb{ display:block; font-size:12px; font-weight:800; opacity:.8; margin:10px 0 5px; }
+.tfg-box input{ width:100%; box-sizing:border-box; padding:11px 14px; border-radius:12px; border:1.5px solid rgba(255,255,255,.12); background:rgba(255,255,255,.06); color:#fff; font:inherit; outline:none; }
+.tfg-box input:focus{ border-color:rgba(255,105,180,.6); }
+#tfgSug{ display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+#tfgSug button{ border:none; cursor:pointer; padding:5px 11px; border-radius:999px; background:rgba(180,76,255,.2); color:#fff; font-weight:800; font-size:12px; }
+#tfgSug button:hover{ background:rgba(180,76,255,.38); }
+.tfg-note{ font-size:12px; opacity:.75; line-height:1.5; margin-top:12px; }
+.tfg-err{ color:#ff8a8a; font-size:12px; font-weight:800; min-height:16px; margin-top:8px; }
+.tfg-actions{ display:flex; gap:10px; justify-content:flex-end; margin-top:12px; }
+.tfg-actions .tf-btn{ margin-top:0; padding:10px 16px; }
+.tfi-row{ display:flex; gap:12px; align-items:flex-start; padding:10px 0; border-bottom:1px solid rgba(255,255,255,.07); }
+.tfi-row:last-of-type{ border-bottom:none; }
+.tfi-ic{ font-size:26px; line-height:1; }
+.tfi-msg{ font-size:12px; opacity:.8; margin-top:3px; font-style:italic; }
+/* aviso de presente no bate papo */
+.global-chat-row.gc-sys{ align-self:center; max-width:100%; justify-content:center; margin-top:10px; }
+.gc-sys-pill{ padding:6px 14px; border-radius:999px; font-size:12px; font-weight:700; text-align:center; color:#ffd43b; background:rgba(255,215,0,.08); border:1px solid rgba(255,215,0,.22); }
 .tf-own{ font-size:11px; font-weight:800; opacity:.8; margin-top:auto; padding:6px 0; }
 .tf-own.eq{ color:#ffd43b; opacity:1; }
 .tf-streak{ padding:10px 12px; border-radius:14px; background:rgba(255,120,0,.12); border:1px solid rgba(255,120,0,.3); font-weight:800; margin-bottom:10px; }
@@ -10475,6 +10501,9 @@ document.addEventListener("DOMContentLoaded", function(){
   }
 
   function globalChatRowHtml(msg){
+    if(msg?.system){
+      return `<div class="global-chat-row gc-sys" data-global-chat-id="${escapeHtml(String(msg?.id || ""))}" data-author="system" data-ts="${Number(msg?.created_at || 0)}" data-del="0"><div class="gc-sys-pill">${escapeHtml(String(msg?.message || ""))}</div></div>`;
+    }
     const deleted = !!msg?.deleted;
     const own = isOwnGlobalChatMessage(msg);
     const parsed = parseGlobalReplyMarkup(msg?.message || "");
@@ -12542,6 +12571,12 @@ document.addEventListener("DOMContentLoaded",()=>{
       case "NOT_OWNED":         return "Você ainda não tem esse item.";
       case "ALREADY_CLAIMED":   return "Essa recompensa já foi resgatada.";
       case "NOT_COMPLETED":     return "Esse desafio ainda não foi concluído.";
+      case "USER_NOT_FOUND":    return "Jogador não encontrado. Confira o nick.";
+      case "RECIPIENT_HAS_ITEM":return "Esse jogador já tem esse item.";
+      case "SELF_GIFT":         return "Você não pode presentear a si mesmo.";
+      case "GIFT_DAILY_LIMIT":  return "Você já enviou o limite de " + ((j && j.limit) || 5) + " presentes hoje. Volte amanhã!";
+      case "NICK_REQUIRED":     return "Digite o nick de quem vai receber.";
+      case "NOT_GIFTABLE":      return "Esse item não pode ser dado de presente.";
       case "NETWORK":           return "Sem conexão com o servidor. Tente de novo.";
       case "NO_TOKEN":
       case "TOKEN_INVALID":     return "Sua sessão expirou. Entre novamente.";
@@ -12676,7 +12711,10 @@ document.addEventListener("DOMContentLoaded",()=>{
     return '<div class="tf-card' + (it.owned && state.tab === "shop" ? " owned" : "") + (eq ? " eq" : "") + '" style="--rc:' + r[1] + '">' +
       '<div class="tf-prev">' + preview(it) + '</div>' +
       '<div class="tf-nm">' + esc(it.name) + '</div>' +
-      '<div class="tf-rar">' + r[0] + '</div>' + action + '</div>';
+      '<div class="tf-rar">' + r[0] + '</div>' + action +
+      ((state.tab === "shop" && it.type !== "xp" && !it.base && Number(it.price) > 0)
+        ? '<button class="tf-gift" data-act="gift" data-id="' + esc(it.id) + '" title="Dar de presente para um amigo">🎁 Presentear</button>' : '') +
+      '</div>';
   }
 
   function render(){
@@ -12826,6 +12864,177 @@ document.addEventListener("DOMContentLoaded",()=>{
     render();
   }
 
+  /* ---------- presentes ---------- */
+  let giftItem = null, giftSugTimer = null, giftInboxList = [], giftsBusy = false;
+
+  function setGiftErr(t){ const e = $("tfgErr"); if(e) e.textContent = t || ""; }
+
+  function closeGiftModal(){
+    const m = $("tfGiftModal");
+    if(m) m.classList.remove("open");
+    giftItem = null;
+  }
+
+  function ensureGiftModal(){
+    let m = $("tfGiftModal");
+    if(m) return m;
+    m = document.createElement("div");
+    m.id = "tfGiftModal";
+    m.innerHTML =
+      '<div class="tfg-box" role="dialog" aria-modal="true" aria-label="Presentear">' +
+        '<h3>🎁 Presentear um amigo</h3>' +
+        '<div class="tfg-item" id="tfgItem"></div>' +
+        '<label class="tfg-lb" for="tfgNick">Para quem?</label>' +
+        '<input id="tfgNick" type="text" maxlength="32" autocomplete="off" placeholder="Nick do jogador">' +
+        '<div id="tfgSug"></div>' +
+        '<label class="tfg-lb" for="tfgMsg">Mensagem (opcional)</label>' +
+        '<input id="tfgMsg" type="text" maxlength="80" autocomplete="off" placeholder="Ex.: parabéns!">' +
+        '<div class="tfg-note" id="tfgNote"></div>' +
+        '<div class="tfg-err" id="tfgErr"></div>' +
+        '<div class="tfg-actions">' +
+          '<button type="button" id="tfgCancel" class="tf-btn">Cancelar</button>' +
+          '<button type="button" id="tfgSend" class="tf-btn buy">🎁 Enviar presente</button>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(m);
+
+    m.addEventListener("click", function(e){ if(e.target === m) closeGiftModal(); });
+    $("tfgCancel").addEventListener("click", closeGiftModal);
+    $("tfgSend").addEventListener("click", sendGift);
+    $("tfgNick").addEventListener("input", function(){
+      setGiftErr("");
+      clearTimeout(giftSugTimer);
+      const q = this.value.trim();
+      giftSugTimer = setTimeout(function(){ loadGiftSuggestions(q); }, 250);
+    });
+    [$("tfgNick"), $("tfgMsg")].forEach(function(inp){
+      inp.addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); sendGift(); } });
+    });
+    $("tfgSug").addEventListener("click", function(e){
+      const b = e.target.closest("button[data-nick]");
+      if(!b) return;
+      $("tfgNick").value = b.dataset.nick;
+      $("tfgSug").innerHTML = "";
+      $("tfgMsg").focus();
+    });
+    document.addEventListener("keydown", function(e){
+      if(e.key === "Escape" && m.classList.contains("open")){ e.stopPropagation(); closeGiftModal(); }
+    }, true);
+    return m;
+  }
+
+  async function loadGiftSuggestions(q){
+    const box = $("tfgSug");
+    if(!box) return;
+    if(!q || q.length < 2){ box.innerHTML = ""; return; }
+    const r = await call("/api/shop/gift-users?q=" + encodeURIComponent(q));
+    if(!r.ok || !Array.isArray(r.j.users)){ box.innerHTML = ""; return; }
+    // ignora resposta antiga se o campo já mudou
+    if(($("tfgNick").value || "").trim() !== q) return;
+    box.innerHTML = r.j.users.map(function(n){ return '<button type="button" data-nick="' + esc(n) + '">' + esc(n) + '</button>'; }).join("");
+  }
+
+  function openGiftModal(id){
+    if(!state.data) return;
+    const it = state.data.items.find(function(i){ return i.id === id; });
+    if(!it || it.type === "xp") return;
+    const left = state.data.giftsLeftToday;
+    if(left != null && left <= 0){
+      showToast("Você já enviou o limite de " + (state.data.giftDailyLimit || 5) + " presentes hoje. Volte amanhã!");
+      return;
+    }
+    const have = Number(state.data.points || 0);
+    if(have < it.price){
+      showToast("Pontos insuficientes: faltam " + (it.price - have) + " 💰");
+      return;
+    }
+    giftItem = it;
+    const m = ensureGiftModal();
+    $("tfgItem").innerHTML =
+      '<div class="tf-prev">' + preview(it) + '</div>' +
+      '<div><b>' + esc(it.name) + '</b><br><small>💰 ' + Number(it.price).toLocaleString("pt-BR") + ' pontos</small></div>';
+    $("tfgNote").innerHTML =
+      'Você paga <b>' + Number(it.price).toLocaleString("pt-BR") + ' 💰</b> e o item vai direto para o inventário do seu amigo. ' +
+      'Não dá para desfazer.' + (left != null ? ' Restam <b>' + left + '</b> presentes hoje.' : '');
+    $("tfgNick").value = "";
+    $("tfgMsg").value = "";
+    $("tfgSug").innerHTML = "";
+    setGiftErr("");
+    m.classList.add("open");
+    setTimeout(function(){ $("tfgNick").focus(); }, 50);
+  }
+
+  async function sendGift(){
+    if(state.busy || !giftItem) return;
+    const nick = ($("tfgNick").value || "").trim();
+    const msg = ($("tfgMsg").value || "").trim();
+    if(!nick){ setGiftErr("Digite o nick de quem vai receber."); return; }
+    const btn = $("tfgSend");
+    state.busy = true; btn.disabled = true;
+    const r = await call("/api/shop/gift", { method:"POST", body: JSON.stringify({ id: giftItem.id, nick: nick, message: msg }) });
+    state.busy = false; btn.disabled = false;
+    if(!r.ok){
+      setGiftErr(errText(r.j));
+      if(r.j && (r.j.error === "NOT_ENOUGH_POINTS" || r.j.error === "GIFT_DAILY_LIMIT")){ await loadShop(); render(); }
+      return;
+    }
+    applyProfile(r.j.profile);
+    closeGiftModal();
+    showToast("🎁 Presente enviado para " + r.j.to + "!");
+    await loadShop();
+    loadChal();
+    render();
+  }
+
+  function renderGiftInbox(){
+    let m = $("tfGiftInbox");
+    if(!m){
+      m = document.createElement("div");
+      m.id = "tfGiftInbox";
+      document.body.appendChild(m);
+      m.addEventListener("click", function(e){
+        if(e.target === m){ m.classList.remove("open"); return; }
+        const b = e.target.closest("button[data-gi]");
+        if(!b) return;
+        m.classList.remove("open");
+        if(b.dataset.gi === "inv"){
+          const first = giftInboxList[0];
+          giftInboxList = [];
+          openShop("inv", first && first.item && first.item.type ? first.item.type : "avatar");
+        }else{
+          giftInboxList = [];
+        }
+      });
+    }
+    m.innerHTML =
+      '<div class="tfg-box" role="dialog" aria-modal="true" aria-label="Presentes recebidos">' +
+        '<h3>🎁 Você ganhou ' + (giftInboxList.length === 1 ? 'um presente!' : giftInboxList.length + ' presentes!') + '</h3>' +
+        giftInboxList.map(function(g){
+          return '<div class="tfi-row"><div class="tfi-ic">🎁</div><div><b>' + esc(g.from) + '</b> te deu <b>' + esc(g.item.name) + '</b>' +
+                 (g.message ? '<div class="tfi-msg">“' + esc(g.message) + '”</div>' : '') + '</div></div>';
+        }).join("") +
+        '<div class="tfg-actions"><button type="button" class="tf-btn" data-gi="close">Fechar</button>' +
+        '<button type="button" class="tf-btn buy" data-gi="inv">🎒 Ver no inventário</button></div>' +
+      '</div>';
+    m.classList.add("open");
+  }
+
+  async function checkGifts(){
+    if(giftsBusy || !getToken() || document.hidden) return;
+    giftsBusy = true;
+    try{
+      const r = await call("/api/gifts/pending");
+      if(!r.ok || !Array.isArray(r.j.gifts) || !r.j.gifts.length) return;
+      giftInboxList = giftInboxList.concat(r.j.gifts);
+      renderGiftInbox();
+      call("/api/gifts/seen", { method:"POST", body: "{}" });
+      const sm = $("tfShopModal");
+      if(sm && sm.style.display === "flex"){ await loadShop(); render(); }
+    }finally{
+      giftsBusy = false;
+    }
+  }
+
   /* ---------- abrir / fechar ---------- */
   async function openShop(tab, cat){
     if(!getToken()){
@@ -12904,6 +13113,7 @@ document.addEventListener("DOMContentLoaded",()=>{
       if(act === "buy")   buy(b.dataset.id);
       if(act === "equip") equip(b.dataset.slot, b.dataset.id);
       if(act === "claim") claim(b.dataset.id);
+      if(act === "gift")  openGiftModal(b.dataset.id);
     });
   }
 
@@ -12915,6 +13125,7 @@ document.addEventListener("DOMContentLoaded",()=>{
       try{
         if(p && p.points != null) setPoints(p.points);
         if(p) setTimeout(autoDailyLogin, 600);
+        if(p) setTimeout(checkGifts, 1500);
       }catch(e){}
       return p;
     };
@@ -12924,6 +13135,7 @@ document.addEventListener("DOMContentLoaded",()=>{
   else wire();
   syncLoggedUi();
   setInterval(syncLoggedUi, 2500);
+  setInterval(checkGifts, 60000);
 
   window.addEventListener("load", function(){
     setTimeout(function(){
