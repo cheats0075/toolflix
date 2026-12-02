@@ -2290,6 +2290,10 @@ select optgroup{
       100%{ transform:scale(1) rotate(0deg); opacity:1; }
     }
     .tf-bigemoji-prev{ font-size:44px; line-height:1; display:inline-block; animation: bigEmojiPop .5s cubic-bezier(.2,.9,.3,1.4); }
+    .tf-emote-gif{ display:block; margin:0 auto; object-fit:contain; pointer-events:none; user-select:none; }
+    .gc-bigemoji .tf-emote-gif{ width:84px; height:84px; }
+    .tf-bigemoji-prev .tf-emote-gif{ width:60px; height:60px; }
+    .gcep-item .tf-emote-gif{ width:34px; height:34px; }
     #globalChatSend{
       border: none;
       border-radius: 999px;
@@ -10382,7 +10386,7 @@ document.addEventListener("DOMContentLoaded", function(){
             <div class="global-chat-name ${escapeHtml(String(msg?.nameClass || ""))}" data-profile-nick="${escapeHtml(String(msg?.nick || ""))}">${escapeHtml(formatGlobalAuthor(msg))}</div>
           </div>
           ${msg?.titleText ? `<div class="global-chat-title">${escapeHtml(String(msg.titleText))}</div>` : ""}
-          ${msg?.big_emoji && !deleted ? `<div class="gc-bigemoji">${escapeHtml(String(msg.big_emoji))}</div>` : ""}
+          ${msg?.big_emoji && !deleted ? `<div class="gc-bigemoji">${window.tfEmoteHtmlByChar(msg.big_emoji)}</div>` : ""}
           ${(bubbleText || quoteHtml) ? `<div class="${bubbleClass}">${quoteHtml}${deleted ? escapeHtml(bubbleText) : linkGlobalMentions(bubbleText)}</div>` : ""}
           <div class="global-chat-meta">${formatGlobalTime(msg?.created_at)}</div>
           ${globalChatDeleteButtonHtml(msg)}
@@ -10513,6 +10517,21 @@ document.addEventListener("DOMContentLoaded", function(){
     window.__globalChatOpen = false;
   }
 
+  // ===== Emojis gigantes animados (GIFs em /toolflix/assets/img/emojis/<key>.gif) =====
+  // Para ativar outro emoji, suba o GIF com o nome da key e adicione a key aqui (ex.: rocket:1)
+  window.TF_EMOTE_GIFS = { fire:1, laugh:1, heart:1, hundred:1, angry:1, party:1, cry:1, mindblown:1, poop:1, ghost:1, skull:1, dragon:1, crown:1 };
+  window.TF_EMOTE_KEY_BY_CHAR = { "🔥":"fire", "😂":"laugh", "❤":"heart", "💯":"hundred", "😡":"angry", "🎉":"party", "😭":"cry", "🤯":"mindblown", "💩":"poop", "👻":"ghost", "💀":"skull", "🚀":"rocket", "🐉":"dragon", "👑":"crown" };
+  window.tfEmoteHtml = function(key, emoji){
+    var k = String(key || "").toLowerCase();
+    var em = String(emoji || "").replace(/[&<>"']/g, function(c){ return ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]; });
+    if(!window.TF_EMOTE_GIFS[k]) return em;
+    return '<img class="tf-emote-gif" src="/toolflix/assets/img/emojis/' + k + '.gif" alt="' + em + '" draggable="false" onerror="this.onerror=null;this.replaceWith(document.createTextNode(this.alt))">';
+  };
+  window.tfEmoteHtmlByChar = function(ch){
+    var c = String(ch || "").replace(/\uFE0F/g, "");
+    return window.tfEmoteHtml(window.TF_EMOTE_KEY_BY_CHAR[c] || "", ch);
+  };
+
   let globalOwnedEmotes = null;
 
   async function loadOwnedEmotes(){
@@ -10535,7 +10554,7 @@ document.addEventListener("DOMContentLoaded", function(){
       return;
     }
     pk.innerHTML = items.map(function(it){
-      return '<button type="button" class="gcep-item" data-emote="' + escapeHtml(it.key) + '" title="' + escapeHtml(it.name) + '">' + it.emoji + '</button>';
+      return '<button type="button" class="gcep-item" data-emote="' + escapeHtml(it.key) + '" title="' + escapeHtml(it.name) + '">' + window.tfEmoteHtml(it.key, it.emoji) + '</button>';
     }).join("");
   }
 
@@ -12393,7 +12412,7 @@ document.addEventListener("DOMContentLoaded",()=>{
     if(it.type === "badge") return '<span class="tf-emoji">' + esc(it.emoji) + '</span>';
     if(it.type === "title") return '<span class="tf-titlepill">' + esc(it.text) + '</span>';
     if(it.type === "xp")    return '<span class="tf-emoji">⚡</span>';
-    if(it.type === "emote") return '<span class="tf-bigemoji-prev">' + esc(it.emoji) + '</span>';
+    if(it.type === "emote") return '<span class="tf-bigemoji-prev">' + (window.tfEmoteHtml ? window.tfEmoteHtml(it.key, it.emoji) : esc(it.emoji)) + '</span>';
     return "";
   }
 
