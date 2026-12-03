@@ -3714,6 +3714,78 @@ body.avatar-modal-open{
 
 </style>
 
+<style id="adminDashStyle">
+/* ===== MODO ADMIN (dashboard em abas) ===== */
+#adminSection .adm-head{ display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px; }
+#adminSection .adm-title{ font-size:22px; font-weight:900; color:var(--cor-accent); margin:0; }
+#adminSection .adm-sub{ font-size:12px; opacity:.6; margin-top:2px; }
+.adm-tabs{ display:flex; gap:6px; padding:5px; margin-bottom:20px; border-radius:16px; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.07); overflow-x:auto; scrollbar-width:none; }
+.adm-tabs::-webkit-scrollbar{ display:none; }
+.adm-tab{ flex:0 0 auto; border:none; background:transparent; color:rgba(255,255,255,.7); padding:10px 16px; border-radius:12px; font-weight:800; font-size:13px; cursor:pointer; display:flex; align-items:center; gap:7px; white-space:nowrap; transition:background .15s, color .15s; font-family:inherit; }
+.adm-tab:hover{ background:rgba(255,255,255,.07); color:#fff; }
+.adm-tab.active{ background:var(--cor-accent); color:#000; }
+.adm-count{ font-size:11px; font-weight:900; padding:1px 7px; border-radius:999px; background:rgba(255,255,255,.14); }
+.adm-count:empty{ display:none; }
+.adm-tab.active .adm-count{ background:rgba(0,0,0,.2); }
+.adm-pane{ display:none; }
+.adm-pane.active{ display:block; animation:slideDown .25s ease; }
+.adm-card{ border:1px solid rgba(255,255,255,.08); border-radius:18px; background:rgba(0,0,0,.22); padding:18px; margin-bottom:16px; }
+.adm-card-head{ display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px; flex-wrap:wrap; }
+.adm-card-title{ font-weight:900; font-size:15px; }
+.adm-card-sub{ font-size:12px; opacity:.65; margin-top:2px; line-height:1.4; }
+.adm-form{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.adm-field{ display:flex; flex-direction:column; gap:6px; min-width:0; }
+.adm-field.full{ grid-column:1 / -1; }
+.adm-field > label{ font-size:11px; font-weight:800; letter-spacing:.4px; text-transform:uppercase; opacity:.7; }
+.adm-field .admin-input{ width:100%; box-sizing:border-box; }
+.adm-check{ display:flex !important; align-items:center; gap:10px; cursor:pointer; }
+.adm-actions{ display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; }
+.adm-btn{ border:none; cursor:pointer; border-radius:12px; padding:12px 18px; font-weight:900; font-size:14px; font-family:inherit; transition:filter .15s, transform .15s; }
+.adm-btn:hover{ filter:brightness(1.08); }
+.adm-btn:active{ transform:scale(.98); }
+.adm-btn.primary{ background:var(--cor-accent); color:#000; flex:2; }
+.adm-btn.green{ background:#2ecc71; color:#000; flex:1; }
+.adm-btn.gold{ background:linear-gradient(90deg,#ffd700,#ffb700); color:#000; flex:2; }
+.adm-btn.ghost{ background:rgba(255,255,255,.07); color:#fff; border:1px solid rgba(255,255,255,.1); }
+.adm-btn.sm{ padding:8px 14px; font-size:12px; }
+.adm-note{ font-size:12px; opacity:.7; margin-top:14px; }
+.adm-status{ font-size:12px; opacity:.82; padding:10px 12px; border-radius:12px; background:rgba(255,255,255,.04); }
+/* promoções */
+.adm-promo-grid{ display:grid; grid-template-columns:minmax(0,1.5fr) minmax(220px,1fr); gap:18px; align-items:start; }
+.adm-pv-label{ font-size:11px; font-weight:800; letter-spacing:.4px; text-transform:uppercase; opacity:.7; margin-bottom:8px; }
+.adm-pv{ border-radius:16px; overflow:hidden; border:1px solid rgba(255,215,0,.25); background:rgba(0,0,0,.3); }
+.adm-pv-img{ position:relative; aspect-ratio:1/1; background:rgba(255,255,255,.05); display:grid; place-items:center; font-size:42px; overflow:hidden; }
+.adm-pv-img img, .adm-pi-img img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.adm-pv-body{ padding:12px 14px; display:flex; flex-direction:column; gap:6px; }
+.adm-pv-name{ font-weight:800; font-size:14px; min-height:2.6em; line-height:1.3; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
+.adm-pv-price s, .adm-pi-price s{ opacity:.55; font-size:12px; margin-right:6px; }
+.adm-pv-price strong, .adm-pi-price strong{ color:#4cff7a; font-weight:900; }
+.adm-badge{ position:absolute; top:8px; left:8px; z-index:2; background:#ff3b3b; color:#fff; font-weight:900; font-size:12px; padding:3px 9px; border-radius:999px; }
+.adm-promo-list{ display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:12px; }
+.adm-pi{ display:flex; gap:12px; padding:10px; border-radius:14px; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.07); min-width:0; }
+.adm-pi-img{ position:relative; width:72px; height:72px; flex:0 0 72px; border-radius:12px; overflow:hidden; background:rgba(255,255,255,.06); display:grid; place-items:center; font-size:26px; }
+.adm-pi-img .adm-badge{ top:4px; left:4px; font-size:10px; padding:2px 6px; }
+.adm-pi-body{ flex:1; min-width:0; display:flex; flex-direction:column; gap:5px; }
+.adm-pi-name{ font-weight:800; font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.adm-pi-price{ font-size:13px; }
+.adm-pi-actions{ display:flex; gap:6px; margin-top:auto; }
+.adm-mini{ border:1px solid rgba(0,200,255,.3); background:rgba(0,200,255,.12); color:#00c8ff; padding:5px 10px; border-radius:9px; cursor:pointer; font-weight:800; font-size:11px; font-family:inherit; }
+.adm-mini.danger{ border-color:rgba(255,60,60,.3); background:rgba(255,60,60,.14); color:#ff6b6b; }
+.adm-empty{ grid-column:1 / -1; text-align:center; padding:26px; opacity:.55; font-size:13px; line-height:1.8; }
+/* chats */
+.adm-chats-hero{ display:flex; gap:16px; align-items:center; }
+.adm-chats-ic{ width:56px; height:56px; border-radius:18px; display:grid; place-items:center; font-size:28px; background:linear-gradient(135deg,rgba(124,58,237,.35),rgba(99,102,241,.25)); border:1px solid rgba(124,58,237,.4); flex-shrink:0; }
+#adminChatsBtn{ display:none !important; }
+/* painel completo */
+.adm-frame-card{ padding:0; overflow:hidden; }
+.adm-frame-card iframe{ width:100%; height:78vh; min-height:560px; border:none; display:block; background:#08090d; }
+@media (max-width:760px){
+  .adm-form{ grid-template-columns:1fr; }
+  .adm-promo-grid{ grid-template-columns:1fr; }
+  #adminSection{ padding:16px !important; }
+  .adm-btn.primary,.adm-btn.green,.adm-btn.gold{ flex:1 1 100%; }
+}
+</style>
 <style id="masterChatsOverlayStyle">
 /* ===== Painel exclusivo de Chats (Master) - MODERNO ===== */
 #masterChatsOverlay{ position:fixed; inset:0; z-index:99999; display:none; }
@@ -3828,80 +3900,69 @@ body.avatar-modal-open{
 #masterChatsOverlay .mco-body::-webkit-scrollbar-thumb{ background:rgba(180,76,255,.25); border-radius:999px; }
 #masterChatsOverlay .mco-body::-webkit-scrollbar-thumb:hover{ background:rgba(180,76,255,.4); }
 
-/* melhora visual do painel existente quando estiver no overlay */
-#masterChatsOverlay #adminChatsPanel{
-  display:flex !important;
-  flex-direction:column;
-  width:100%;
-  height:100%;
-  background:transparent !important;
-  border:none !important;
-  padding:0 !important;
-  gap:14px !important;
-}
-#masterChatsOverlay #adminChatsPanel > div{ gap:14px !important; }
-#masterChatsOverlay #adminChatsList{
-  display:flex !important;
-  flex-direction:column !important;
-  gap:8px !important;
-}
-#masterChatsOverlay #adminChatsList button{
-  transition: all 0.2s cubic-bezier(0.4,0,0.2,1);
-  border-radius:14px !important;
-  border:1px solid rgba(255,255,255,.06) !important;
-  background:rgba(255,255,255,.04) !important;
-  padding:12px 14px !important;
-  text-align:left !important;
-  color:#fff !important;
-}
-#masterChatsOverlay #adminChatsList button:hover{
-  transform:translateY(-2px) !important;
-  background:rgba(180,76,255,.10) !important;
-  border-color:rgba(180,76,255,.25) !important;
-  box-shadow:0 8px 24px rgba(0,0,0,.25), 0 0 14px rgba(180,76,255,.08) !important;
-}
-
-/* CHAT VIEW (lado direito) */
-#masterChatsOverlay #adminChatHeader{
-  padding:14px 16px !important;
-  border-radius:14px !important;
-  background:rgba(255,255,255,.04) !important;
-  border:1px solid rgba(255,255,255,.06) !important;
-  margin-bottom:8px !important;
-}
-#masterChatsOverlay #adminChatMsgs{
-  border-radius:14px !important;
-  background:rgba(0,0,0,.20) !important;
-  border:1px solid rgba(255,255,255,.05) !important;
-  padding:12px !important;
-}
-#masterChatsOverlay #adminChatMsgs::-webkit-scrollbar{ width:5px; }
-#masterChatsOverlay #adminChatMsgs::-webkit-scrollbar-track{ background:transparent; }
-#masterChatsOverlay #adminChatMsgs::-webkit-scrollbar-thumb{ background:rgba(180,76,255,.2); border-radius:999px; }
-
-/* INPUT AREA */
-#masterChatsOverlay .chat-input-area,
-#masterChatsOverlay #chatInputArea{
-  border-radius:14px !important;
-  background:rgba(255,255,255,.04) !important;
-  border:1px solid rgba(255,255,255,.06) !important;
-  padding:10px !important;
-  margin-top:8px !important;
-}
-
-/* MENSAGENS DO CHAT - VISUAL MODERNO */
-#masterChatsOverlay .tf-wa-row{
-  border-radius:18px !important;
-}
-#masterChatsOverlay .tf-wa-row.user .tf-wa-bubble{
-  background:rgba(180,76,255,.12) !important;
-  border:1px solid rgba(180,76,255,.18) !important;
-  border-radius:18px 18px 18px 6px !important;
-}
-#masterChatsOverlay .tf-wa-row.admin .tf-wa-bubble{
-  background:linear-gradient(135deg, rgba(0,229,255,.15), rgba(0,200,200,.12)) !important;
-  border:1px solid rgba(0,229,255,.20) !important;
-  border-radius:18px 18px 6px 18px !important;
+/* ===== Central de chats (layout novo) ===== */
+#masterChatsOverlay .mco-modal{ width:min(1120px,96vw); height:min(780px,92vh); margin:4vh auto 0 auto; }
+#masterChatsOverlay .mco-body{ display:block; position:relative; padding:0; overflow:hidden; min-height:0; }
+#masterChatsOverlay #adminChatsPanel{ display:block !important; position:absolute; inset:14px; width:auto; height:auto; background:transparent !important; border:none !important; padding:0 !important; margin:0 !important; }
+.ac-panel{ min-height:0; }
+.ac-shell{ display:grid; grid-template-columns:minmax(250px,330px) minmax(0,1fr); gap:14px; height:100%; min-height:0; }
+.ac-side,.ac-main{ display:flex; flex-direction:column; min-height:0; min-width:0; border-radius:18px; background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.07); overflow:hidden; }
+.ac-side-top{ padding:12px; border-bottom:1px solid rgba(255,255,255,.06); display:flex; flex-direction:column; gap:10px; }
+.ac-search{ display:flex; align-items:center; gap:8px; padding:0 12px; border-radius:12px; background:rgba(0,0,0,.28); border:1px solid rgba(255,255,255,.07); }
+.ac-search input{ flex:1; min-width:0; background:transparent; border:none; outline:none; color:#fff; padding:10px 0; font:inherit; font-size:13px; }
+.ac-filters{ display:flex; gap:6px; }
+.ac-chip{ border:1px solid rgba(255,255,255,.1); background:transparent; color:rgba(255,255,255,.75); padding:5px 11px; border-radius:999px; font-size:12px; font-weight:800; cursor:pointer; display:flex; gap:6px; align-items:center; }
+.ac-chip b{ font-size:11px; opacity:.8; }
+.ac-chip.active{ background:rgba(180,76,255,.22); border-color:rgba(180,76,255,.5); color:#fff; }
+.ac-list{ flex:1; overflow-y:auto; padding:8px; display:flex; flex-direction:column; gap:4px; min-height:0; }
+.ac-item{ display:flex; align-items:center; gap:11px; padding:10px; border:1px solid transparent; background:transparent; color:#fff; border-radius:14px; cursor:pointer; text-align:left; width:100%; transition:background .15s, border-color .15s; font:inherit; }
+.ac-item:hover{ background:rgba(255,255,255,.06); }
+.ac-item.active{ background:rgba(180,76,255,.16); border-color:rgba(180,76,255,.35); }
+.ac-av{ width:40px; height:40px; border-radius:50%; flex:0 0 40px; display:grid; place-items:center; font-weight:900; font-size:16px; color:#fff; }
+.ac-info{ flex:1; min-width:0; display:flex; flex-direction:column; gap:3px; }
+.ac-row{ display:flex; justify-content:space-between; gap:8px; align-items:baseline; }
+.ac-nick{ font-size:14px; font-weight:800; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.ac-time{ font-size:11px; opacity:.5; flex-shrink:0; }
+.ac-prev{ font-size:12px; opacity:.6; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.ac-item.wait .ac-prev{ opacity:.95; font-weight:700; }
+.ac-dot{ width:9px; height:9px; border-radius:50%; background:#ff5a5a; box-shadow:0 0 0 3px rgba(255,90,90,.2); flex-shrink:0; }
+.ac-empty-list{ margin:auto; padding:24px; text-align:center; opacity:.5; font-size:13px; }
+.ac-chat-head{ display:flex; align-items:center; gap:12px; padding:12px 16px; border-bottom:1px solid rgba(255,255,255,.07); min-height:64px; box-sizing:border-box; flex-shrink:0; }
+.ac-chat-head .ac-av{ width:38px; height:38px; flex-basis:38px; }
+.ac-hn{ font-weight:900; font-size:15px; }
+.ac-hs{ font-size:12px; opacity:.55; }
+.ac-back{ display:none; border:none; background:rgba(255,255,255,.08); color:#fff; width:36px; height:36px; border-radius:50%; cursor:pointer; font-size:16px; flex-shrink:0; }
+.ac-msgs{ flex:1; overflow-y:auto; padding:16px; display:flex; flex-direction:column; gap:6px; min-height:0; }
+.ac-day{ align-self:center; font-size:11px; font-weight:700; opacity:.55; padding:3px 12px; background:rgba(255,255,255,.05); border-radius:999px; margin:10px 0; }
+.ac-msg{ max-width:78%; display:flex; flex-direction:column; gap:2px; }
+.ac-msg.user{ align-self:flex-start; }
+.ac-msg.admin{ align-self:flex-end; align-items:flex-end; }
+.ac-bub{ padding:9px 14px; border-radius:18px; font-size:14px; line-height:1.45; white-space:pre-wrap; word-break:break-word; }
+.ac-msg.user .ac-bub{ background:rgba(255,255,255,.08); border-bottom-left-radius:6px; }
+.ac-msg.admin .ac-bub{ background:linear-gradient(135deg,#7c3aed,#6366f1); color:#fff; border-bottom-right-radius:6px; }
+.ac-mt{ font-size:10px; opacity:.4; padding:0 4px; }
+.ac-empty-main{ margin:auto; text-align:center; opacity:.45; font-size:14px; display:flex; flex-direction:column; align-items:center; gap:10px; }
+.ac-empty-main i{ font-style:normal; font-size:44px; }
+.ac-quick{ display:flex; gap:6px; padding:8px 12px 0; overflow-x:auto; scrollbar-width:none; flex-shrink:0; }
+.ac-quick button{ flex:0 0 auto; border:1px solid rgba(255,255,255,.1); background:rgba(255,255,255,.04); color:rgba(255,255,255,.8); border-radius:999px; padding:5px 12px; font-size:12px; cursor:pointer; white-space:nowrap; }
+.ac-quick button:hover{ background:rgba(180,76,255,.2); border-color:rgba(180,76,255,.4); }
+.ac-composer{ display:flex; gap:10px; padding:12px; flex-shrink:0; }
+.ac-composer input{ flex:1; min-width:0; padding:12px 16px; border-radius:999px; border:1.5px solid rgba(255,255,255,.1); background:rgba(255,255,255,.05); color:#fff; font:inherit; font-size:14px; outline:none; }
+.ac-composer input:focus{ border-color:rgba(180,76,255,.55); }
+.ac-composer button{ border:none; cursor:pointer; padding:0 22px; border-radius:999px; font-weight:900; color:#fff; background:linear-gradient(135deg,#7c3aed,#6366f1); }
+.ac-panel:not(.ac-has-chat) .ac-composer,
+.ac-panel:not(.ac-has-chat) .ac-quick{ display:none; }
+.ac-list::-webkit-scrollbar,.ac-msgs::-webkit-scrollbar{ width:5px; }
+.ac-list::-webkit-scrollbar-thumb,.ac-msgs::-webkit-scrollbar-thumb{ background:rgba(180,76,255,.25); border-radius:999px; }
+@media (max-width:760px){
+  #masterChatsOverlay .mco-modal{ width:100vw; height:100vh; height:100dvh; margin:0; border-radius:0; border:none; }
+  #masterChatsOverlay .mco-hint{ display:none; }
+  .ac-shell{ grid-template-columns:1fr; }
+  .ac-main{ display:none; }
+  .ac-panel.ac-has-chat .ac-side{ display:none; }
+  .ac-panel.ac-has-chat .ac-main{ display:flex; }
+  .ac-back{ display:grid; place-items:center; }
+  .ac-msg{ max-width:88%; }
 }
 
 /* EMPTY STATE */
@@ -8382,144 +8443,187 @@ document.getElementById("userArea")?.addEventListener("click", ()=>{
     if(admin.dataset.ready === "1") return;
 
     admin.innerHTML = `
-      <header style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 25px;">
-        <h2 style="color:var(--cor-accent); font-size: 24px;">🚀 Dashboard Admin</h2>
+      <div class="adm-head">
+        <div>
+          <h2 class="adm-title">🚀 Dashboard Admin</h2>
+          <div class="adm-sub">Conteúdo, promoções, suporte e premium num só lugar</div>
+        </div>
         <button id="exitAdminBtn" class="nav-item" style="background:#ff4757; border:none; color:#fff;">Sair</button>
-      </header>
-
-      <div class="admin-grid">
-        <input type="text" id="nomeJogo" class="admin-input" placeholder="Nome do Título">
-        <input type="text" id="linkCapa" class="admin-input" placeholder="Link da Imagem (URL)">
-        <input type="text" id="linkJogo" class="admin-input" placeholder="Link do Download (URL)">
-        <input type="text" id="trailerJogo" class="admin-input" placeholder="Link do trailer no YouTube">
-        <select id="selectCategoria" class="admin-input"></select>
-        <textarea id="descricaoJogo" class="admin-input admin-textarea" placeholder="Descrição do jogo"></textarea>
-
-        <label class="admin-input" style="display:flex; align-items:center; gap:10px; cursor:pointer;">
-          <input type="checkbox" id="isPremiumItem" style="transform: scale(1.2);">
-          💎 Item Premium
-        </label>
       </div>
 
-      <div style="display:flex; gap: 12px; margin-bottom: 10px;">
-        <button id="addJogoBtn" class="nav-item"
-          style="background:var(--cor-accent); color:#000; border:none; flex: 2; font-size: 16px;">
-          💾 SALVAR CONTEÚDO
-        </button>
-        <button id="exportBackupBtn" class="nav-item"
-          style="background:#2ecc71; color:#000; border:none; flex: 1;">
-          📂 BACKUP
-        </button>
-      </div>
+      <nav class="adm-tabs" id="admTabs">
+        <button type="button" class="adm-tab active" data-adm="content">🎮 Conteúdo</button>
+        <button type="button" class="adm-tab" data-adm="promo">🏷️ Promoções <span class="adm-count" id="admPromoCount"></span></button>
+        <button type="button" class="adm-tab" id="admTabChats" data-adm="chats" style="display:none;">📨 Chats</button>
+        <button type="button" class="adm-tab" data-adm="premium">👑 Premium</button>
+        <button type="button" class="adm-tab" data-adm="full">🎛️ Painel completo</button>
+      </nav>
 
-      <!-- ADMIN: PROMOÇÕES SHOPEE -->
-      <div id="promoManagerWrap" style="margin-top:18px; border:1px solid rgba(255,215,0,.3); border-radius:16px; overflow:hidden; background:rgba(0,0,0,.22);">
-        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding:14px 16px; background:rgba(255,215,0,.06); border-bottom:1px solid rgba(255,215,0,.15);">
-          <div>
-            <strong style="display:block; color:gold;">🏷️ Gerenciar Promoções (Shopee)</strong>
-            <span style="font-size:12px; opacity:.78;">Adicione produtos em promoção que aparecem na seção "Promoções imperdíveis".</span>
+      <!-- ===== CONTEÚDO ===== -->
+      <section class="adm-pane active" data-pane="content">
+        <div class="adm-card">
+          <div class="adm-card-head">
+            <div>
+              <div class="adm-card-title">Adicionar ou editar conteúdo</div>
+              <div class="adm-card-sub">Clique em “EDITAR” em um card do catálogo para carregar os dados aqui.</div>
+            </div>
           </div>
-          <button id="refreshPromosBtn" class="nav-item" style="padding:10px 14px;">🔄 Atualizar</button>
-        </div>
-        <div style="padding:14px 16px;">
-          <div class="admin-grid">
-            <input type="text" id="promoNome" class="admin-input" placeholder="Nome do Produto">
-            <input type="text" id="promoCapa" class="admin-input" placeholder="Link da Imagem (URL da capa)">
-            <input type="text" id="promoLink" class="admin-input" placeholder="Link do produto Shopee (URL afiliado)">
-            <input type="text" id="promoPrecoOld" class="admin-input" placeholder="Preço original (ex: 99,90)">
-            <input type="text" id="promoPrecoNew" class="admin-input" placeholder="Preço com desconto (ex: 49,90)">
+          <div class="adm-form">
+            <div class="adm-field full"><label for="nomeJogo">Nome do título</label><input type="text" id="nomeJogo" class="admin-input" placeholder="Ex.: Minecraft"></div>
+            <div class="adm-field"><label for="linkCapa">Imagem de capa (URL)</label><input type="text" id="linkCapa" class="admin-input" placeholder="https://..."></div>
+            <div class="adm-field"><label for="linkJogo">Link do download (URL)</label><input type="text" id="linkJogo" class="admin-input" placeholder="https://..."></div>
+            <div class="adm-field"><label for="trailerJogo">Trailer no YouTube</label><input type="text" id="trailerJogo" class="admin-input" placeholder="https://youtube.com/..."></div>
+            <div class="adm-field"><label for="selectCategoria">Categoria</label><select id="selectCategoria" class="admin-input"></select></div>
+            <div class="adm-field full"><label for="descricaoJogo">Descrição</label><textarea id="descricaoJogo" class="admin-input admin-textarea" placeholder="Descrição do jogo"></textarea></div>
+            <div class="adm-field full"><label class="admin-input adm-check" for="isPremiumItem" style="text-transform:none; letter-spacing:0; font-size:14px; opacity:1;"><input type="checkbox" id="isPremiumItem" style="transform:scale(1.2);"> 💎 Item Premium</label></div>
           </div>
-          <button id="addPromoBtn" class="nav-item"
-            style="background:linear-gradient(90deg,#ffd700,#ffb700); color:#000; border:none; width:100%; font-size:15px; margin-top:10px;">
-            💾 SALVAR PROMOÇÃO
-          </button>
-          <div id="promoListAdmin" style="margin-top:14px; display:flex; flex-direction:column; gap:8px;"></div>
-        </div>
-      </div>
-
-      <!-- ADMIN: CHATS -->
-      <button id="adminChatsBtn"
-  style="display:none; margin-top:10px;">
-  📨 Ver todos chats
-</button>
-
-      <div id="adminChatsPanel"
-        style="display:none;margin-top:10px;border:1px solid #333;border-radius:10px;overflow:hidden;background:#0f0f0f;">
-        <div style="display:flex;align-items:center;justify-content:space-between;padding:10px;background:#000;border-bottom:1px solid #222;">
-          <strong>Chats</strong>
-          <button id="adminChatsClose" type="button" style="background:transparent;border:none;color:#fff;cursor:pointer;">✕</button>
-        </div>
-
-        <div style="display:flex;gap:0;min-height:260px;">
-          <div style="width:45%;border-right:1px solid #222;max-height:320px;overflow:auto;">
-            <div id="adminChatsList" style="padding:8px;display:flex;flex-direction:column;gap:6px;"></div>
+          <div class="adm-actions">
+            <button id="addJogoBtn" class="adm-btn primary" type="button">💾 SALVAR CONTEÚDO</button>
+            <button id="exportBackupBtn" class="adm-btn green" type="button">📂 BACKUP</button>
           </div>
+        </div>
+      </section>
 
-          <div style="width:55%;display:flex;flex-direction:column;">
-            <div id="adminChatHeader" style="padding:8px;border-bottom:1px solid #222;color:#aaa;">Selecione um chat…</div>
-            <div id="adminChatMsgs" style="padding:10px;max-height:260px;overflow:auto;display:flex;flex-direction:column;gap:6px;color:#fff;"></div>
-
-            <div style="display:flex;border-top:1px solid #222;">
-              <input id="adminReplyInput" type="text"
-                placeholder="Responder como admin..."
-                style="flex:1;padding:8px;border:none;background:#111;color:#fff;">
-              <button id="adminReplyBtn"
-                style="padding:8px 12px;background:var(--cor-accent);border:none;color:#000;">
-                Enviar
-              </button>
+      <!-- ===== PROMOÇÕES SHOPEE ===== -->
+      <section class="adm-pane" data-pane="promo" id="promoManagerWrap">
+        <div class="adm-card">
+          <div class="adm-card-head">
+            <div>
+              <div class="adm-card-title" style="color:gold;">🏷️ Nova promoção (Shopee)</div>
+              <div class="adm-card-sub">Os produtos aparecem na seção “Promoções imperdíveis” do site.</div>
+            </div>
+            <button id="refreshPromosBtn" class="adm-btn ghost sm" type="button">🔄 Atualizar</button>
+          </div>
+          <div class="adm-promo-grid">
+            <div>
+              <div class="adm-form" id="promoForm">
+                <div class="adm-field full"><label for="promoNome">Nome do produto</label><input type="text" id="promoNome" class="admin-input" placeholder="Ex.: Fone Bluetooth"></div>
+                <div class="adm-field full"><label for="promoLink">Link da Shopee (URL afiliado)</label><input type="text" id="promoLink" class="admin-input" placeholder="https://shope.ee/..."></div>
+                <div class="adm-field full"><label for="promoCapa">Imagem do produto (URL)</label><input type="text" id="promoCapa" class="admin-input" placeholder="https://..."></div>
+                <div class="adm-field"><label for="promoPrecoOld">Preço original</label><input type="text" id="promoPrecoOld" class="admin-input" placeholder="99,90"></div>
+                <div class="adm-field"><label for="promoPrecoNew">Preço com desconto</label><input type="text" id="promoPrecoNew" class="admin-input" placeholder="49,90"></div>
+              </div>
+              <div class="adm-actions">
+                <button id="addPromoBtn" class="adm-btn gold" type="button" style="background:linear-gradient(90deg,#ffd700,#ffb700);">💾 SALVAR PROMOÇÃO</button>
+                <button id="cancelPromoEditBtn" class="adm-btn ghost" type="button" style="display:none;">Cancelar edição</button>
+              </div>
+            </div>
+            <div>
+              <div class="adm-pv-label">Pré-visualização</div>
+              <div class="adm-pv" id="promoPreview"></div>
             </div>
           </div>
         </div>
-      </div>
+        <div class="adm-card">
+          <div class="adm-card-head"><div class="adm-card-title">Promoções cadastradas</div></div>
+          <div id="promoListAdmin" class="adm-promo-list"></div>
+        </div>
+      </section>
 
-      <div id="premiumManagerWrap" style="margin-top:18px; border:1px solid #333; border-radius:16px; overflow:hidden; background:rgba(0,0,0,.22);">
-        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding:14px 16px; background:rgba(255,255,255,.03); border-bottom:1px solid rgba(255,255,255,.08);">
-          <div>
-            <strong style="display:block; color:gold;">👑 Gerenciar Premium</strong>
-            <span style="font-size:12px; opacity:.78;">Lista de usuários premium e remoção manual.</span>
+      <!-- ===== CHATS ===== -->
+      <section class="adm-pane" data-pane="chats">
+        <div class="adm-card">
+          <div class="adm-chats-hero">
+            <div class="adm-chats-ic">📨</div>
+            <div>
+              <div class="adm-card-title">Central de chats de suporte</div>
+              <div class="adm-card-sub">Veja as conversas com os usuários, responda rápido e acompanhe quem está aguardando resposta.</div>
+            </div>
           </div>
-          <button id="refreshPremiumUsersBtn" class="nav-item" style="padding:10px 14px;">🔄 Atualizar</button>
-        </div>
-        <div id="premiumUsersStatus" style="padding:12px 16px; font-size:12px; opacity:.82; border-bottom:1px solid rgba(255,255,255,.06);">Carregando painel premium…</div>
-        <div id="premiumUsersList" style="display:flex; flex-direction:column; gap:10px; padding:14px 16px;"></div>
-      </div>
-
-      <div id="fullAdminPanelWrap" style="margin-top:18px; border:1px solid #333; border-radius:16px; overflow:hidden; background:rgba(0,0,0,.22);">
-        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding:14px 16px; background:rgba(255,255,255,.03); border-bottom:1px solid rgba(255,255,255,.08);">
-          <div>
-            <strong style="display:block; color:var(--cor-accent);">🎛️ Painel Completo (Premium / Senhas / XP)</strong>
-            <span style="font-size:12px; opacity:.78;">Abre o admin-panel.html embutido aqui dentro.</span>
+          <div class="adm-actions">
+            <button id="admOpenChatsBtn" class="adm-btn primary" type="button">📨 Abrir central de chats</button>
           </div>
-          <button id="toggleFullAdminPanelBtn" class="nav-item" style="padding:10px 14px;">Abrir</button>
+          <button id="adminChatsBtn" type="button" style="display:none;">Ver todos chats</button>
         </div>
-        <div id="fullAdminPanelBox" style="display:none;">
-          <iframe id="fullAdminPanelFrame" title="Painel Completo ToolFlix"
-            style="width:100%; height:80vh; min-height:600px; border:none; display:block; background:#08090d;"></iframe>
-        </div>
-      </div>
 
-      <div style="opacity:.8; font-size:12px; margin-top:8px;">
-        Dica: clique em “EDITAR” em um card pra carregar aqui.
-      </div>
+        <div id="adminChatsPanel" class="ac-panel" style="display:none;">
+          <div class="ac-shell">
+            <aside class="ac-side">
+              <div class="ac-side-top">
+                <div class="ac-search"><span>🔎</span><input id="adminChatsSearch" type="text" placeholder="Buscar por nick..." autocomplete="off"></div>
+                <div class="ac-filters">
+                  <button type="button" class="ac-chip active" data-acf="all">Todos <b id="acCountAll">0</b></button>
+                  <button type="button" class="ac-chip" data-acf="wait">Aguardando <b id="acCountWait">0</b></button>
+                </div>
+              </div>
+              <div id="adminChatsList" class="ac-list"></div>
+            </aside>
+            <section class="ac-main">
+              <div id="adminChatHeader" class="ac-chat-head"><div class="ac-hs">Nenhuma conversa selecionada</div></div>
+              <div id="adminChatMsgs" class="ac-msgs"><div class="ac-empty-main"><i>💬</i>Selecione uma conversa<br>na lista ao lado</div></div>
+              <div class="ac-quick">
+                <button type="button" data-q="Olá! Já estou vendo isso pra você 👍">Já estou vendo</button>
+                <button type="button" data-q="Pode me mandar um print do problema?">Pedir print</button>
+                <button type="button" data-q="Tente atualizar a página (Ctrl+F5) e me diga se continua.">Atualizar página</button>
+                <button type="button" data-q="Pronto, resolvido! Qualquer coisa é só chamar ✅">Resolvido ✅</button>
+              </div>
+              <div class="ac-composer">
+                <input id="adminReplyInput" type="text" placeholder="Responder como admin..." autocomplete="off">
+                <button id="adminReplyBtn" type="button">Enviar ➤</button>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== PREMIUM ===== -->
+      <section class="adm-pane" data-pane="premium">
+        <div class="adm-card" id="premiumManagerWrap">
+          <div class="adm-card-head">
+            <div>
+              <div class="adm-card-title" style="color:gold;">👑 Gerenciar Premium</div>
+              <div class="adm-card-sub">Lista de usuários premium e remoção manual.</div>
+            </div>
+            <button id="refreshPremiumUsersBtn" class="adm-btn ghost sm" type="button">🔄 Atualizar</button>
+          </div>
+          <div id="premiumUsersStatus" class="adm-status">Carregando painel premium…</div>
+          <div id="premiumUsersList" style="display:flex; flex-direction:column; gap:10px; margin-top:12px;"></div>
+        </div>
+      </section>
+
+      <!-- ===== PAINEL COMPLETO ===== -->
+      <section class="adm-pane" data-pane="full">
+        <div class="adm-card adm-frame-card" id="fullAdminPanelWrap">
+          <div id="fullAdminPanelBox">
+            <iframe id="fullAdminPanelFrame" title="Painel Completo ToolFlix"></iframe>
+          </div>
+        </div>
+      </section>
     `;
 
     admin.dataset.ready = "1";
 
-    // ===== Painel completo embutido (iframe, carregado sob demanda) =====
-    (function setupFullAdminPanel(){
-      const btn = document.getElementById("toggleFullAdminPanelBtn");
-      const box = document.getElementById("fullAdminPanelBox");
-      const frame = document.getElementById("fullAdminPanelFrame");
-      if(!btn || !box || !frame) return;
-
-      btn.addEventListener("click", ()=>{
-        const opening = box.style.display === "none";
-        box.style.display = opening ? "block" : "none";
-        btn.textContent = opening ? "Fechar" : "Abrir";
-        if(opening && !frame.src){
-          frame.src = "admin-panel.html";
+    // ===== Abas do dashboard =====
+    (function setupAdminTabs(){
+      function admRefreshTabs(){
+        const t = document.getElementById("admTabChats");
+        if(t) t.style.display = window.isSuperAdmin ? "" : "none";
+      }
+      function admShowTab(name){
+        if(name === "chats" && !window.isSuperAdmin) name = "content";
+        admin.querySelectorAll(".adm-tab").forEach(b => b.classList.toggle("active", b.dataset.adm === name));
+        admin.querySelectorAll(".adm-pane").forEach(p => p.classList.toggle("active", p.dataset.pane === name));
+        try{ localStorage.setItem("toolflix_adm_tab", name); }catch(e){}
+        // o painel de chats só conta como "aberto" quando está num overlay visível
+        const panel = document.getElementById("adminChatsPanel");
+        if(panel && !panel.closest("#masterChatsOverlay")) panel.style.display = "none";
+        if(name === "full"){
+          const f = document.getElementById("fullAdminPanelFrame");
+          if(f && !f.getAttribute("src")) f.setAttribute("src", "admin-panel.html");
         }
+      }
+      window.admShowTab = admShowTab;
+      admRefreshTabs();
+      document.getElementById("admTabs")?.addEventListener("click", function(e){
+        const b = e.target.closest(".adm-tab");
+        if(!b) return;
+        admRefreshTabs();
+        admShowTab(b.dataset.adm);
       });
+      document.getElementById("admOpenChatsBtn")?.addEventListener("click", function(){ window.openMasterChatsTop?.(); });
+      let last = "content";
+      try{ last = localStorage.getItem("toolflix_adm_tab") || "content"; }catch(e){}
+      admShowTab(last);
     })();
 
     // ===== PROMOÇÕES SHOPEE (Admin) =====
@@ -8539,28 +8643,93 @@ document.getElementById("userArea")?.addEventListener("click", ()=>{
       document.getElementById("addPromoBtn").innerText = "✏️ ATUALIZAR PROMOÇÃO";
       document.getElementById("addPromoBtn").style.background = "linear-gradient(90deg,#00c8ff,#0090ff)";
       document.getElementById("promoNome").focus();
+      const cb = document.getElementById("cancelPromoEditBtn");
+      if(cb) cb.style.display = "";
+      try{ updatePromoPreview(); document.getElementById("promoForm").scrollIntoView({ behavior:"smooth", block:"center" }); }catch(e){}
       showToast("Editando promoção... altere os campos e clique em ATUALIZAR.");
     };
+
+    function admPrice(v){
+      let t = String(v || "").replace(/[^\d.,]/g, "");
+      if(t.indexOf(",") !== -1) t = t.replace(/\./g, "").replace(",", ".");
+      const n = parseFloat(t);
+      return isFinite(n) ? n : 0;
+    }
+    function admPct(o, n){
+      const a = admPrice(o), b = admPrice(n);
+      return (a > 0 && b > 0 && b < a) ? Math.round((1 - b / a) * 100) : 0;
+    }
+
+    function updatePromoPreview(){
+      const box = document.getElementById("promoPreview");
+      if(!box) return;
+      const nome = (document.getElementById("promoNome")?.value || "").trim();
+      const capa = (document.getElementById("promoCapa")?.value || "").trim();
+      const o = (document.getElementById("promoPrecoOld")?.value || "").trim();
+      const n = (document.getElementById("promoPrecoNew")?.value || "").trim();
+      const pct = admPct(o, n);
+      box.innerHTML =
+        '<div class="adm-pv-img">' + (pct ? '<b class="adm-badge">-' + pct + '%</b>' : '') +
+          '<span>🛒</span>' + (capa ? '<img src="' + escHtml(capa) + '" alt="" onerror="this.remove()">' : '') +
+        '</div>' +
+        '<div class="adm-pv-body">' +
+          '<div class="adm-pv-name">' + (nome ? escHtml(nome) : '<span style="opacity:.4">Nome do produto</span>') + '</div>' +
+          '<div class="adm-pv-price">' + (o ? '<s>R$ ' + escHtml(o) + '</s>' : '') + '<strong>' + (n ? 'R$ ' + escHtml(n) : '<span style="opacity:.4">R$ 0,00</span>') + '</strong></div>' +
+        '</div>';
+    }
+
+    function resetPromoForm(){
+      editandoPromoId = null;
+      ["promoNome","promoCapa","promoLink","promoPrecoOld","promoPrecoNew"].forEach(function(id){
+        const el = document.getElementById(id); if(el) el.value = "";
+      });
+      const b = document.getElementById("addPromoBtn");
+      if(b){ b.innerText = "💾 SALVAR PROMOÇÃO"; b.style.background = "linear-gradient(90deg,#ffd700,#ffb700)"; }
+      const c = document.getElementById("cancelPromoEditBtn");
+      if(c) c.style.display = "none";
+      updatePromoPreview();
+    }
 
     function renderPromoListAdmin(){
       const listEl = document.getElementById("promoListAdmin");
       if(!listEl) return;
       const promos = getPromoProducts();
+      const cnt = document.getElementById("admPromoCount");
+      if(cnt) cnt.textContent = promos.length ? String(promos.length) : "";
       if(!promos.length){
-        listEl.innerHTML = '<div style="opacity:.6;font-size:13px;text-align:center;padding:12px;">Nenhuma promoção cadastrada.</div>';
+        listEl.innerHTML = '<div class="adm-empty">🏷️<br>Nenhuma promoção cadastrada ainda.</div>';
         return;
       }
-      listEl.innerHTML = promos.map((p, i) => `
-        <div style="display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);">
-          <img src="${escHtml(p.image || p.capa || '')}" style="width:48px;height:48px;border-radius:10px;object-fit:cover;background:rgba(255,255,255,.06);" onerror="this.src='https://via.placeholder.com/48x48.png?text=IMG';">
-          <div style="flex:1;min-width:0;">
-            <div style="font-weight:800;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml(p.name || p.nome)}</div>
-            <div style="font-size:11px;opacity:.7;">${(p.price_old || p.precoOriginal) ? 'De R$'+escHtml(p.price_old || p.precoOriginal)+' por ' : ''}<span style="color:#4cff7a;font-weight:900;">R$ ${escHtml(p.price_new || p.precoAtual || '?')}</span></div>
-          </div>
-          <button onclick="editPromo('${escHtml(p.id || '')}')" style="background:rgba(0,200,255,.15);border:1px solid rgba(0,200,255,.3);color:#00c8ff;padding:6px 12px;border-radius:10px;cursor:pointer;font-weight:800;font-size:12px;">✎</button>
-          <button onclick="removePromo('${escHtml(p.id || '')}')" style="background:rgba(255,60,60,.2);border:1px solid rgba(255,60,60,.3);color:#ff4444;padding:6px 12px;border-radius:10px;cursor:pointer;font-weight:800;font-size:12px;">✕</button>
-        </div>`).join("");
+      listEl.innerHTML = promos.map(function(p){
+        const name = p.name || p.nome || "";
+        const img = p.image || p.capa || "";
+        const o = p.price_old || p.precoOriginal || "";
+        const n = p.price_new || p.precoAtual || "";
+        const pct = admPct(o, n);
+        const id = escHtml(p.id || "");
+        return '<div class="adm-pi">' +
+          '<div class="adm-pi-img">' + (pct ? '<b class="adm-badge">-' + pct + '%</b>' : '') + '<span>🛒</span>' +
+            (img ? '<img src="' + escHtml(img) + '" alt="" loading="lazy" onerror="this.remove()">' : '') + '</div>' +
+          '<div class="adm-pi-body">' +
+            '<div class="adm-pi-name" title="' + escHtml(name) + '">' + escHtml(name) + '</div>' +
+            '<div class="adm-pi-price">' + (o ? '<s>R$ ' + escHtml(o) + '</s>' : '') + '<strong>R$ ' + escHtml(n) + '</strong></div>' +
+            '<div class="adm-pi-actions">' +
+              '<button type="button" class="adm-mini" data-padm="edit" data-id="' + id + '">✏️ Editar</button>' +
+              '<button type="button" class="adm-mini danger" data-padm="del" data-id="' + id + '">🗑️ Remover</button>' +
+            '</div>' +
+          '</div></div>';
+      }).join("");
     }
+
+    document.getElementById("promoListAdmin")?.addEventListener("click", function(e){
+      const b = e.target.closest("[data-padm]");
+      if(!b) return;
+      const id = b.dataset.id;
+      if(b.dataset.padm === "edit") window.editPromo(id);
+      else if(b.dataset.padm === "del"){ if(confirm("Remover esta promoção?")) window.removePromo(id); }
+    });
+    document.getElementById("promoForm")?.addEventListener("input", updatePromoPreview);
+    document.getElementById("cancelPromoEditBtn")?.addEventListener("click", resetPromoForm);
 
     window.removePromo = async function(id){
       if(!id) return;
@@ -8616,20 +8785,13 @@ document.getElementById("userArea")?.addEventListener("click", ()=>{
         const data = await r.json().catch(()=>({}));
         if(!r.ok || data?.ok !== true) return showToast("Erro ao salvar promoção!");
 
-        editandoPromoId = null;
-        document.getElementById("addPromoBtn").innerText = "💾 SALVAR PROMOÇÃO";
-        document.getElementById("addPromoBtn").style.background = "linear-gradient(90deg,#ffd700,#ffb700)";
-
-        document.getElementById("promoNome").value = "";
-        document.getElementById("promoCapa").value = "";
-        document.getElementById("promoLink").value = "";
-        document.getElementById("promoPrecoOld").value = "";
-        document.getElementById("promoPrecoNew").value = "";
+        const wasEditing = !!editandoPromoId;
+        resetPromoForm();
 
         await fetchPromosFromAPI();
         renderPromoListAdmin();
         renderPromoProducts();
-        showToast(editandoPromoId === null ? "✅ Promoção salva na API!" : "✏️ Promoção atualizada!");
+        showToast(wasEditing ? "✏️ Promoção atualizada!" : "✅ Promoção salva na API!");
       }catch(e){
         console.error(e);
         showToast("Erro ao conectar com API.");
@@ -8644,6 +8806,7 @@ document.getElementById("userArea")?.addEventListener("click", ()=>{
     });
 
     renderPromoListAdmin();
+    updatePromoPreview();
 
     // ===== Preenche categorias do select (corrigido) =====
     const selCat = document.getElementById("selectCategoria");
@@ -8919,6 +9082,91 @@ async function adminFetch(url){
   throw new Error("NOT_AUTHORIZED");
 }
 
+// ===== Central de chats (layout novo: lista + conversa) =====
+function acEsc(v){
+  return String(v == null ? "" : v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function acNum(v){
+  if(!v) return 0;
+  if(typeof v === "number") return v;
+  if(typeof v === "string" && /^\d+$/.test(v)) return Number(v);
+  const d = Date.parse(v);
+  return isNaN(d) ? 0 : d;
+}
+function acChatTs(c){
+  return acNum(c.last_message_at) || acNum(c.last_activity_at) || acNum(c.lastActivityAt) || acNum(c.updated_at) || acNum(c.created_at) || 0;
+}
+function acAgo(ts){
+  ts = Number(ts) || 0;
+  if(!ts) return "";
+  const d = Date.now() - ts;
+  if(d < 60000) return "agora";
+  if(d < 3600000) return Math.floor(d / 60000) + " min";
+  if(d < 86400000) return Math.floor(d / 3600000) + " h";
+  if(d < 172800000) return "ontem";
+  return new Date(ts).toLocaleDateString("pt-BR", { day:"2-digit", month:"2-digit" });
+}
+function acColor(str){
+  let h = 0;
+  const t = String(str || "?");
+  for(let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) % 360;
+  return "hsl(" + h + " 60% 42%)";
+}
+function acExpire(ts){
+  const n = acNum(ts);
+  if(!n) return "";
+  const d = n - Date.now();
+  if(d <= 0) return "expirado";
+  if(d < 3600000) return "expira em " + Math.max(1, Math.floor(d / 60000)) + " min";
+  if(d < 86400000) return "expira em " + Math.floor(d / 3600000) + " h";
+  return "expira em " + Math.floor(d / 86400000) + " d";
+}
+function acFindChat(id){
+  return (window.__adminChatsData || []).find(c => String(c.id) === String(id)) || null;
+}
+let acFilter = "all", acQuery = "";
+
+function acResetMain(){
+  const header = document.getElementById("adminChatHeader");
+  const msgs = document.getElementById("adminChatMsgs");
+  if(header) header.innerHTML = '<div class="ac-hs">Nenhuma conversa selecionada</div>';
+  if(msgs) msgs.innerHTML = '<div class="ac-empty-main"><i>💬</i>Selecione uma conversa<br>na lista ao lado</div>';
+}
+
+function renderAdminChatsList(){
+  const list = document.getElementById("adminChatsList");
+  if(!list) return;
+  const all = window.__adminChatsData || [];
+  const wait = all.filter(c => c.last_sender === "user");
+  const ca = document.getElementById("acCountAll"), cw = document.getElementById("acCountWait");
+  if(ca) ca.textContent = all.length;
+  if(cw) cw.textContent = wait.length;
+
+  let arr = acFilter === "wait" ? wait : all;
+  if(acQuery) arr = arr.filter(c => String(c.nick || "").toLowerCase().includes(acQuery));
+
+  if(!arr.length){
+    list.innerHTML = '<div class="ac-empty-list">' + (all.length ? "Nenhum chat encontrado." : "Nenhum chat por enquanto.") + '</div>';
+    return;
+  }
+  const sel = String(window.adminSelectedChatId || "");
+  list.innerHTML = arr.map(function(c){
+    const nick = c.nick || "Sem nick";
+    const needs = c.last_sender === "user";
+    const hasPrev = Object.prototype.hasOwnProperty.call(c, "last_message");
+    let prev;
+    if(hasPrev && c.last_message) prev = (c.last_sender === "admin" ? "Você: " : "") + String(c.last_message).replace(/\s+/g, " ").slice(0, 70);
+    else if(hasPrev) prev = "Sem mensagens ainda";
+    else prev = "Atividade " + (acAgo(acChatTs(c)) || "—");
+    return '<button type="button" class="ac-item' + (String(c.id) === sel ? " active" : "") + (needs ? " wait" : "") + '" data-id="' + acEsc(c.id) + '" data-nick="' + acEsc(c.nick || "") + '">' +
+      '<span class="ac-av" style="background:' + acColor(nick) + '">' + acEsc(nick.trim().charAt(0).toUpperCase() || "?") + '</span>' +
+      '<span class="ac-info"><span class="ac-row"><b class="ac-nick">' + acEsc(nick) + '</b><span class="ac-time">' + acEsc(acAgo(acChatTs(c))) + '</span></span>' +
+      '<span class="ac-prev">' + acEsc(prev) + '</span></span>' +
+      (needs ? '<i class="ac-dot" title="Aguardando resposta"></i>' : '') +
+    '</button>';
+  }).join("");
+}
+
 async function loadAdminChats(opts={}){
   const panel = document.getElementById("adminChatsPanel");
   const list = document.getElementById("adminChatsList");
@@ -8926,95 +9174,138 @@ async function loadAdminChats(opts={}){
   const msgs = document.getElementById("adminChatMsgs");
   if(!panel || !list || !header || !msgs) return;
 
-  list.innerHTML = "Carregando...";
-  header.textContent = "Selecione um chat…";
-  msgs.innerHTML = "";
+  const silent = !!(opts && opts.silent);
+  if(!silent){
+    list.innerHTML = '<div class="ac-empty-list">Carregando…</div>';
+    if(!(opts && opts.keepSelection)){
+      window.adminSelectedChatId = null;
+      panel.classList.remove("ac-has-chat");
+      acResetMain();
+    }
+  }
 
   const j = await adminFetch(API_URL + "/api/admin/chats");
   const chats = Array.isArray(j?.chats) ? j.chats : [];
-
-  if(!chats.length){
-    list.innerHTML = "<div style='color:#aaa;padding:6px;'>Nenhum chat.</div>";
-    return;
-  }
-
-  list.innerHTML = "";
-  (function(){
-  const getTs = (c)=>{
-    const v = c.last_activity_at ?? c.lastActivityAt ?? c.last_ts ?? c.lastTs ?? c.last_at ?? c.lastAt ?? c.updated_at ?? c.updatedAt ?? c.last_message_at ?? c.lastMessageAt ?? c.time ?? c.ts ?? c.created_at ?? c.createdAt;
-    if(!v) return 0;
-    if(typeof v === "number") return v;
-    if(typeof v === "string" && /^\d+$/.test(v)) return Number(v);
-    const d = Date.parse(v);
-    return isNaN(d) ? 0 : d;
-  };
-
-  const sorted = chats.slice();
-  if(opts && opts.sortRecent){
-    sorted.sort((a,b)=> getTs(b) - getTs(a));
-  } else {
-    sorted.reverse();
-  }
-
-  sorted.forEach(c=>{
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.style.cssText = "text-align:left;padding:8px;border:1px solid #222;border-radius:8px;background:#111;color:#fff;cursor:pointer;";
-    btn.innerHTML = `<div><strong>${c.nick || "Sem nick"}</strong></div>
-                     <div style="font-size:12px;color:#aaa;">${c.id} • ${c.user_id || ""}</div>`;
-    btn.addEventListener("click", ()=> loadAdminChatMessages(c.id, c.nick));
-    list.appendChild(btn);
-  });
-})();
+  window.__adminChatsData = chats.slice().sort((a, b) => acChatTs(b) - acChatTs(a));
+  renderAdminChatsList();
 }
-
 // garante acesso global
 window.loadAdminChats = loadAdminChats;
 
-
-async function loadAdminChatMessages(chatId, nick){
-window.adminSelectedChatId = chatId; // 👑 salva o chat selecionado
+async function loadAdminChatMessages(chatId, nick, opts={}){
+  window.adminSelectedChatId = chatId; // 👑 salva o chat selecionado
+  const panel = document.getElementById("adminChatsPanel");
   const header = document.getElementById("adminChatHeader");
   const msgs = document.getElementById("adminChatMsgs");
   if(!header || !msgs) return;
 
-  header.textContent = `Carregando: ${nick || chatId}`;
-  msgs.innerHTML = "";
+  const silent = !!(opts && opts.silent);
+  const chat = acFindChat(chatId);
+  const name = nick || (chat && chat.nick) || "Chat";
+  if(panel) panel.classList.add("ac-has-chat");
 
-  const j = await adminFetch(API_URL + `/api/admin/chats/${encodeURIComponent(chatId)}/messages`);
-  const arr = Array.isArray(j?.messages) ? j.messages : [];
+  const exp = chat ? acExpire(chat.expires_at) : "";
+  header.innerHTML =
+    '<button type="button" class="ac-back" data-ac="back" aria-label="Voltar">←</button>' +
+    '<span class="ac-av" style="background:' + acColor(name) + '">' + acEsc(String(name).trim().charAt(0).toUpperCase() || "?") + '</span>' +
+    '<div><div class="ac-hn">' + acEsc(name) + '</div><div class="ac-hs">Chat ' + acEsc(chatId) + (exp ? " · " + acEsc(exp) : "") + '</div></div>';
 
-  header.textContent = `${nick || "Chat"} • ${chatId}`;
-
-  if(!arr.length){
-    msgs.innerHTML = "<div style='color:#aaa;'>Sem mensagens.</div>";
-    return;
+  if(!silent){
+    msgs.innerHTML = '<div class="ac-empty-main">Carregando…</div>';
+    renderAdminChatsList();
   }
 
-  arr.slice(-120).forEach(m=>{
-    const isAdmin = (m.sender === "admin");
+  const nearBottom = (msgs.scrollHeight - msgs.scrollTop - msgs.clientHeight) < 80;
+  const j = await adminFetch(API_URL + `/api/admin/chats/${encodeURIComponent(chatId)}/messages`);
+  if(String(window.adminSelectedChatId) !== String(chatId)) return; // trocou de chat enquanto carregava
 
-    const wrap = document.createElement("div");
-    wrap.className = "tf-chat-msg " + (isAdmin ? "tf-chat-right" : "tf-chat-left");
+  const arr = Array.isArray(j?.messages) ? j.messages : [];
+  if(!arr.length){
+    msgs.innerHTML = '<div class="ac-empty-main"><i>📭</i>Sem mensagens neste chat.</div>';
+  }else{
+    let lastDay = "";
+    msgs.innerHTML = arr.slice(-150).map(function(m){
+      const ts = acNum(m.created_at);
+      const d = ts ? new Date(ts) : null;
+      let sep = "";
+      if(d){
+        const key = d.toDateString();
+        if(key !== lastDay){
+          lastDay = key;
+          const today = new Date(), y = new Date(); y.setDate(today.getDate() - 1);
+          const lbl = key === today.toDateString() ? "Hoje" : (key === y.toDateString() ? "Ontem" : d.toLocaleDateString("pt-BR", { day:"2-digit", month:"long" }));
+          sep = '<div class="ac-day">' + acEsc(lbl) + '</div>';
+        }
+      }
+      const isAdmin = m.sender === "admin";
+      return sep + '<div class="ac-msg ' + (isAdmin ? "admin" : "user") + '"><div class="ac-bub">' + acEsc(m.message || "") + '</div>' +
+        (d ? '<div class="ac-mt">' + acEsc(d.toLocaleTimeString("pt-BR", { hour:"2-digit", minute:"2-digit" })) + '</div>' : '') + '</div>';
+    }).join("");
+  }
+  if(!silent || nearBottom) msgs.scrollTop = msgs.scrollHeight;
 
-    const name = document.createElement("div");
-    name.className = "tf-chat-name";
-    name.textContent = isAdmin ? "Goku" : (nick || "Usuário");
-
-    const bubble = document.createElement("div");
-    bubble.className = "tf-chat-bubble";
-    bubble.textContent = (m.message || "");
-
-    wrap.appendChild(name);
-    wrap.appendChild(bubble);
-    msgs.appendChild(wrap);
-  });
-
-  msgs.scrollTop = msgs.scrollHeight;
+  if(!silent){
+    // atualiza a lista (some o ponto vermelho depois de responder)
+    loadAdminChats({ silent:true }).catch(()=>{});
+  }
 }
-
 // garante acesso global
 window.loadAdminChatMessages = loadAdminChatMessages;
+
+// eventos da central de chats (delegação: funciona mesmo com o painel movido pro overlay)
+(function acWire(){
+  document.addEventListener("click", function(e){
+    const item = e.target.closest && e.target.closest("#adminChatsList .ac-item");
+    if(item){
+      loadAdminChatMessages(item.dataset.id, item.dataset.nick).catch(err => console.error(err));
+      return;
+    }
+    const chip = e.target.closest && e.target.closest(".ac-chip[data-acf]");
+    if(chip){
+      acFilter = chip.dataset.acf;
+      document.querySelectorAll(".ac-chip[data-acf]").forEach(b => b.classList.toggle("active", b === chip));
+      renderAdminChatsList();
+      return;
+    }
+    const q = e.target.closest && e.target.closest(".ac-quick button[data-q]");
+    if(q){
+      const inp = document.getElementById("adminReplyInput");
+      if(inp){ inp.value = q.dataset.q; inp.focus(); }
+      return;
+    }
+    const back = e.target.closest && e.target.closest('[data-ac="back"]');
+    if(back){
+      window.adminSelectedChatId = null;
+      document.getElementById("adminChatsPanel")?.classList.remove("ac-has-chat");
+      renderAdminChatsList();
+    }
+  });
+  document.addEventListener("input", function(e){
+    if(e.target && e.target.id === "adminChatsSearch"){
+      acQuery = e.target.value.trim().toLowerCase();
+      renderAdminChatsList();
+    }
+  });
+  document.addEventListener("keydown", function(e){
+    if(e.target && e.target.id === "adminReplyInput" && e.key === "Enter" && !e.shiftKey){
+      e.preventDefault();
+      document.getElementById("adminReplyBtn")?.click();
+    }
+  });
+  // atualização automática enquanto a central estiver aberta
+  let busy = false;
+  setInterval(async function(){
+    try{
+      if(busy || document.hidden || !window.isSuperAdmin) return;
+      const panel = document.getElementById("adminChatsPanel");
+      if(!panel || panel.style.display === "none" || !panel.getClientRects().length) return;
+      busy = true;
+      await loadAdminChats({ silent:true });
+      if(window.adminSelectedChatId) await loadAdminChatMessages(window.adminSelectedChatId, "", { silent:true });
+    }catch(e){}
+    finally{ busy = false; }
+  }, 8000);
+})();
 
 
 // Botão abre/fecha (admin)
