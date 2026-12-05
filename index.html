@@ -3714,6 +3714,69 @@ body.avatar-modal-open{
 
 </style>
 
+<style id="pfSkinStyle">
+/* ===== PERFIL DO JOGADOR: visual cósmico neon ===== */
+#profileModal .modal-box{
+  position:relative; width:min(520px,94vw); max-height:92vh; overflow-y:auto; overflow-x:hidden;
+  padding:26px 22px 24px; border-radius:30px; text-align:left; color:#fff;
+  background:
+    linear-gradient(180deg, rgba(8,5,26,.22), rgba(8,5,26,.48)),
+    url('/toolflix/assets/img/backgrounds/perfil-cosmico.webp') center / cover no-repeat,
+    #0a0720;
+  border:1px solid rgba(165,140,255,.35);
+  box-shadow:0 26px 70px rgba(0,0,0,.6), 0 0 34px rgba(140,90,255,.28);
+  scrollbar-width:none;
+}
+#profileModal .modal-box::-webkit-scrollbar{ display:none; }
+.pf-tools{ position:absolute; top:12px; right:14px; display:flex; gap:6px; z-index:3; }
+.pf-tool{ width:34px; height:34px; border:none; border-radius:50%; display:grid; place-items:center; color:#fff; cursor:pointer; background:transparent; transition:background .15s, transform .15s; }
+.pf-tool:hover{ background:rgba(255,255,255,.14); transform:translateY(-1px); }
+.pf-top{ display:flex; align-items:center; justify-content:space-between; gap:12px; margin:30px 0 18px; }
+.pf-title{ margin:0; display:flex; align-items:center; gap:10px; font-size:24px; font-weight:900; color:#fff; letter-spacing:.2px; text-shadow:0 2px 14px rgba(0,0,0,.5); }
+.pf-close{ width:38px; height:38px; flex-shrink:0; border-radius:50%; border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.14); backdrop-filter:blur(8px); color:#fff; font-size:16px; font-weight:900; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.35); }
+.pf-close:hover{ background:rgba(255,255,255,.24); }
+.profile-head{ gap:14px; margin-bottom:16px; }
+.pf-level{ margin-top:4px; font-size:17px; font-weight:600; opacity:.95; text-shadow:0 2px 10px rgba(0,0,0,.5); }
+.profile-chip{ padding:7px 14px; font-size:13px; background:rgba(14,10,40,.55); backdrop-filter:blur(6px); border:1.5px solid rgba(255,255,255,.18); }
+.profile-chip.chip-master{ border-color:rgba(255,196,70,.85); box-shadow:0 0 14px rgba(255,190,60,.35), inset 0 0 10px rgba(255,190,60,.12); }
+.profile-chip.chip-premium{ border-color:rgba(80,190,255,.85); box-shadow:0 0 14px rgba(70,180,255,.4), inset 0 0 10px rgba(70,180,255,.14); }
+.profile-chip.chip-player{ border-color:rgba(200,160,255,.7); box-shadow:0 0 12px rgba(170,120,255,.3); }
+.pf-sec{ margin:6px 0 8px; font-size:17px; font-weight:800; color:#fff; text-shadow:0 2px 10px rgba(0,0,0,.5); }
+#profileModal .pf-xpbar{ height:15px !important; overflow:visible; background:rgba(12,8,34,.7); border:1px solid rgba(255,255,255,.14); box-shadow:inset 0 0 8px rgba(0,0,0,.5); }
+#profileModal .pf-xpbar .xpFill{ position:relative; background:linear-gradient(90deg,#00d9ff 0%,#22f0a0 40%,#f4f56a 78%,#ffd54a 100%); box-shadow:0 0 16px rgba(0,230,255,.55), 0 0 6px rgba(255,224,90,.5); }
+#profileModal .pf-xpbar .xpFill::after{ content:"✦"; position:absolute; right:-11px; top:50%; transform:translateY(-52%); font-size:24px; line-height:1; color:#fffbd0; text-shadow:0 0 8px #ffe36b, 0 0 16px #fff, 0 0 26px #ffd54a; }
+#profileModal .profile-grid{ gap:14px; margin-top:20px; }
+#profileModal .profile-stat{
+  position:relative; padding:14px 16px 13px; border-radius:22px; border:1.5px solid transparent;
+  background:
+    linear-gradient(rgba(18,12,52,.66), rgba(18,12,52,.66)) padding-box,
+    linear-gradient(135deg,#5fd0ff,#8a5cff 55%,#d45bff) border-box;
+  backdrop-filter:blur(6px);
+  box-shadow:0 0 20px rgba(120,100,255,.3), inset 0 0 22px rgba(120,100,255,.1);
+}
+#profileModal .profile-stat-label{ font-size:14px; opacity:.88; margin-bottom:6px; }
+#profileModal .profile-stat-value{ font-size:30px; font-weight:800; line-height:1.1; }
+.profile-stat-ic{ position:absolute; right:14px; bottom:14px; width:30px; height:30px; color:#9c8bff; filter:drop-shadow(0 0 7px rgba(140,120,255,.75)); }
+.profile-stat-ic svg{ width:100%; height:100%; }
+#profileModal .profile-meta{ margin-top:18px; font-size:14px; opacity:.92; line-height:1.9; text-shadow:0 2px 8px rgba(0,0,0,.55); }
+#profileModal .password-panel{
+  margin-top:22px; padding:16px; border-radius:26px; border:1.5px solid transparent;
+  background:
+    linear-gradient(rgba(14,10,44,.6), rgba(14,10,44,.6)) padding-box,
+    linear-gradient(135deg,#5fd0ff55,#8a5cff88 55%,#d45bff66) border-box;
+  backdrop-filter:blur(6px); box-shadow:0 0 22px rgba(120,100,255,.22);
+}
+#profileModal .password-panel h3{ color:#fff; }
+#profileModal #togglePasswordPanelBtn{
+  background:rgba(8,6,30,.55) !important; border:1.5px solid rgba(110,150,255,.7) !important; border-radius:999px !important;
+  color:#fff !important; padding:13px 18px !important; box-shadow:0 0 16px rgba(90,140,255,.28), inset 0 0 14px rgba(90,140,255,.08);
+}
+@media (max-width:420px){
+  #profileModal .modal-box{ padding:24px 16px 20px; }
+  .pf-title{ font-size:21px; }
+  #profileModal .profile-stat-value{ font-size:26px; }
+}
+</style>
 <style id="adminDashStyle">
 /* ===== MODO ADMIN (dashboard em abas) ===== */
 #adminSection .adm-head{ display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px; }
@@ -5052,9 +5115,14 @@ body.avatar-modal-open{
     <!-- ===== MODAL PERFIL ===== -->
     <div id="profileModal" class="modal-overlay">
       <div class="modal-box">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:14px;">
-          <h2 style="color:gold;">👤 Perfil do jogador</h2>
-          <button id="closeProfileBtn" class="nav-item" style="padding:8px 12px;">✖</button>
+        <div class="pf-tools">
+          <button type="button" id="pfShareBtn" class="pf-tool" title="Compartilhar perfil" aria-label="Compartilhar perfil"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 12v6a3 3 0 003 3h8a3 3 0 003-3v-6"/></svg></button>
+          <button type="button" id="pfCopyBtn" class="pf-tool" title="Copiar perfil" aria-label="Copiar perfil"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 012-2h9"/></svg></button>
+          <button type="button" id="pfDownBtn" class="pf-tool" title="Baixar imagem do perfil" aria-label="Baixar imagem do perfil"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M8 11l4 4 4-4"/><path d="M5 19h14"/></svg></button>
+        </div>
+        <div class="pf-top">
+          <h2 class="pf-title"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M3.8 21c0-4.6 3.7-7.6 8.2-7.6s8.2 3 8.2 7.6c0 .5-.4.9-.9.9H4.7a.9.9 0 01-.9-.9z"/></svg><span>Perfil do jogador</span></h2>
+          <button id="closeProfileBtn" class="pf-close" aria-label="Fechar">✕</button>
         </div>
         <div id="profileContent"></div>
       </div>
@@ -6095,10 +6163,93 @@ const MASTER_NICK = "Srgokucheats";
   }
   window.tfApplyProfileBg = tfApplyProfileBg;
 
+  // ===== Ícones do topo do perfil: compartilhar / copiar / baixar imagem =====
+  (function pfTools(){
+    function siteUrl(){ return location.href.split("#")[0].split("?")[0]; }
+    function profileText(){
+      const p = window.__tfProfileShown;
+      if(!p) return "";
+      const st = p.stats || {};
+      return "🎮 " + (p.nick || "Jogador") + " no ToolFlix\n" +
+             "Nível " + Number(p.level || 1) + " • " + Number(p.xp || 0) + " XP\n" +
+             "⬇️ " + Number(st.downloads || 0) + " downloads • ⭐ " + Number(st.favorites || 0) + " favoritos";
+    }
+    async function copyText(t){
+      try{ await navigator.clipboard.writeText(t); return true; }
+      catch(e){
+        try{
+          const ta = document.createElement("textarea");
+          ta.value = t; ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta); ta.select();
+          const ok = document.execCommand("copy"); ta.remove(); return ok;
+        }catch(_){ return false; }
+      }
+    }
+    function loadH2C(){
+      return new Promise(function(resolve, reject){
+        if(window.html2canvas) return resolve(window.html2canvas);
+        const sc = document.createElement("script");
+        sc.src = "https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js";
+        sc.onload = function(){ resolve(window.html2canvas); };
+        sc.onerror = function(){ reject(new Error("html2canvas")); };
+        document.head.appendChild(sc);
+      });
+    }
+    document.addEventListener("click", async function(e){
+      const b = e.target.closest && e.target.closest("#pfShareBtn, #pfCopyBtn, #pfDownBtn");
+      if(!b) return;
+      const p = window.__tfProfileShown;
+      if(!p){ showToast("Aguarde o perfil carregar."); return; }
+
+      if(b.id === "pfCopyBtn"){
+        const ok = await copyText(profileText() + "\n" + siteUrl());
+        showToast(ok ? "📋 Perfil copiado!" : "Não consegui copiar. Tente de novo.");
+        return;
+      }
+      if(b.id === "pfShareBtn"){
+        if(navigator.share){
+          try{ await navigator.share({ title: "Perfil de " + (p.nick || "Jogador") + " no ToolFlix", text: profileText(), url: siteUrl() }); }catch(_){}
+        }else{
+          const ok = await copyText(profileText() + "\n" + siteUrl());
+          showToast(ok ? "🔗 Link e resumo copiados!" : "Não consegui compartilhar.");
+        }
+        return;
+      }
+      // baixar imagem
+      const mb = document.querySelector("#profileModal .modal-box");
+      if(!mb) return;
+      showToast("🖼️ Gerando imagem do perfil...");
+      try{
+        const h2c = await loadH2C();
+        const canvas = await h2c(mb, {
+          backgroundColor: null, scale: 2, useCORS: true, logging: false,
+          onclone: function(doc){
+            doc.querySelectorAll(".pf-tools, .pf-close").forEach(function(el){ el.style.visibility = "hidden"; });
+            const cb = doc.querySelector("#profileModal .modal-box");
+            if(cb){ cb.style.maxHeight = "none"; cb.style.overflow = "visible"; }
+          }
+        });
+        canvas.toBlob(function(blob){
+          if(!blob){ showToast("Não consegui gerar a imagem."); return; }
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = "perfil-" + String(p.nick || "jogador").replace(/[^a-z0-9_-]/gi, "") + ".png";
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+          showToast("✅ Imagem salva!");
+        }, "image/png");
+      }catch(err){
+        console.error(err);
+        showToast("Não consegui gerar a imagem agora.");
+      }
+    });
+  })();
+
   function renderProfileCard(profile){
     const box = document.getElementById("profileContent");
     if(!box) return;
     tfApplyProfileBg(profile);
+    window.__tfProfileShown = profile || null;
     if(!profile){
       box.innerHTML = `<div style="opacity:.82;">Perfil não encontrado.</div>`;
       return;
@@ -6155,44 +6306,48 @@ const MASTER_NICK = "Srgokucheats";
         <div style="min-width:0;">
           <div style="font-size:24px; font-weight:900; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${profile.badgeEmoji ? `<span class="tf-badge" style="font-size:20px;">${safeStr(profile.badgeEmoji)}</span> ` : ""}<span class="${safeStr(profile.nameClass || "")}">${safeStr(profile.nick || "Jogador")}</span></div>
           ${profile.titleText ? `<div style="font-size:12px; opacity:.75; margin-top:2px;">${safeStr(profile.titleText)}</div>` : ""}
-          <div style="opacity:.82; margin-top:4px;">Nível ${Number(profile.level || 1)} • ${Number(profile.xp || 0)} XP</div>
+          <div class="pf-level">Nível ${Number(profile.level || 1)} • ${Number(profile.xp || 0)} XP</div>
           <div style="margin-top:8px;">
-            <span class="profile-chip">${adminText}</span>
-            <span class="profile-chip">${premiumText}</span>
-            ${ach.platinum ? '<span class="profile-chip">🏆 Platina</span>' : ""}
+            <span class="profile-chip ${profile.nick === MASTER_NICK ? "chip-master" : "chip-player"}">${adminText}</span>
+            <span class="profile-chip ${profile.premium ? "chip-premium" : "chip-std"}">${premiumText}</span>
+            ${ach.platinum ? '<span class="profile-chip chip-master">🏆 Platina</span>' : ""}
           </div>
         </div>
       </div>
 
       ${tempAlert}
 
-      <div style="margin-bottom:8px; font-weight:900; color:gold;">Progresso do nível</div>
-      <div class="xpBar" style="width:100%; height:14px;">
+      <div class="pf-sec">Progresso do nível</div>
+      <div class="xpBar pf-xpbar" style="width:100%; height:14px;">
         <div class="xpFill" style="width:${pct}%"></div>
       </div>
       <div style="margin-top:6px; font-size:12px; opacity:.78;">${Number(profile.xp || 0)}/${info.max} XP</div>
 
       <div class="profile-grid">
         <div class="profile-stat">
+          <span class="profile-stat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M8 11l4 4 4-4"/><path d="M5 19h14"/></svg></span>
           <div class="profile-stat-label">Downloads</div>
           <div class="profile-stat-value">${Number(stats.downloads || 0)}</div>
         </div>
         <div class="profile-stat">
+          <span class="profile-stat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 01-10 0V4z"/><path d="M17 5h3v2a3 3 0 01-3 3M7 5H4v2a3 3 0 003 3M12 14v4M8 21h8"/></svg></span>
           <div class="profile-stat-label">Conquistas</div>
           <div class="profile-stat-value">${profileAchUnlocked}/${ACH_LIST.length}</div>
         </div>
         <div class="profile-stat">
+          <span class="profile-stat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.3l1.1-6.2L3 9.7l6.2-.9L12 3z"/></svg></span>
           <div class="profile-stat-label">Favoritos</div>
           <div class="profile-stat-value">${Number(stats.favorites || 0)}</div>
         </div>
         <div class="profile-stat">
+          <span class="profile-stat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 013-3h8"/></svg></span>
           <div class="profile-stat-label">Temas trocados</div>
           <div class="profile-stat-value">${Number(stats.themes || 0)}</div>
         </div>
       </div>
 
       <div class="profile-meta">
-        <div> / recompensas: <b>${Number(stats.youtube || 0)}</b></div>
+        <div>🎁 Recompensas: <b>${Number(stats.youtube || 0)}</b></div>
         <div>🗓️ Conta criada em: <b>${fmtDateTime(profile.createdAt)}</b></div>
         <div>⏱️ Último login: <b>${fmtDateTime(profile.lastLoginAt)}</b></div>
       </div>
