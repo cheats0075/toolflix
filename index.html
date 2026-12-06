@@ -4694,6 +4694,54 @@ body.avatar-modal-open{
 .tfi-row:last-of-type{ border-bottom:none; }
 .tfi-ic{ font-size:26px; line-height:1; }
 .tfi-msg{ font-size:12px; opacity:.8; margin-top:3px; font-style:italic; }
+/* ===== presente: badge, aviso e animação de abrir ===== */
+#tfGiftBadge{ position:absolute; right:10px; top:50%; transform:translateY(-50%); display:none; align-items:center; gap:3px; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:900; color:#2b1a00; background:linear-gradient(135deg,#ffd43b,#ff9f1c); box-shadow:0 0 12px rgba(255,190,40,.65); pointer-events:none; animation:tfGiftBadgePulse 1.3s infinite ease-in-out; }
+@keyframes tfGiftBadgePulse{ 0%,100%{ transform:translateY(-50%) scale(1); } 50%{ transform:translateY(-50%) scale(1.12); } }
+#tfGiftToast{ position:fixed; top:14px; left:50%; transform:translate(-50%,-140%); z-index:300600; max-width:min(92vw,420px); display:flex; align-items:center; gap:10px; padding:11px 16px; border-radius:16px; cursor:pointer; color:#fff; font-weight:800; font-size:13px; background:linear-gradient(135deg,rgba(60,30,110,.97),rgba(30,20,70,.97)); border:1px solid rgba(255,215,0,.5); box-shadow:0 10px 34px rgba(0,0,0,.55),0 0 22px rgba(255,200,40,.25); transition:transform .45s cubic-bezier(.2,1.2,.3,1); }
+#tfGiftToast.show{ transform:translate(-50%,0); }
+#tfGiftToast .tfgt-ic{ font-size:24px; animation:tfrShake .9s infinite; }
+#tfGiftToast small{ display:block; font-weight:600; opacity:.75; font-size:11px; margin-top:1px; }
+#tfGiftReveal{ position:fixed; inset:0; z-index:300700; display:none; align-items:center; justify-content:center; padding:16px; background:radial-gradient(circle at 50% 45%,rgba(90,40,150,.55),rgba(0,0,0,.92) 70%); backdrop-filter:blur(8px); overflow:hidden; }
+#tfGiftReveal.open{ display:flex; animation:tfrFade .3s ease; }
+@keyframes tfrFade{ from{ opacity:0; } to{ opacity:1; } }
+.tfr-stage{ position:relative; width:min(92vw,380px); text-align:center; color:#fff; z-index:2; }
+.tfr-count{ font-size:12px; font-weight:800; opacity:.7; margin-bottom:6px; min-height:16px; }
+.tfr-x{ position:absolute; top:-6px; right:-6px; width:34px; height:34px; border-radius:50%; border:none; cursor:pointer; background:rgba(255,255,255,.12); color:#fff; font-size:16px; font-weight:900; z-index:5; }
+.tfr-x:hover{ background:rgba(255,255,255,.25); }
+.tfr-from{ font-size:15px; font-weight:800; margin-bottom:10px; }
+.tfr-from b{ color:#ffd43b; }
+.tfr-boxwrap{ position:relative; height:170px; display:flex; align-items:center; justify-content:center; cursor:pointer; }
+.tfr-box{ font-size:112px; line-height:1; filter:drop-shadow(0 0 26px var(--rc,#ffd43b)); animation:tfrShake 1.1s infinite ease-in-out; user-select:none; }
+@keyframes tfrShake{ 0%,100%{ transform:rotate(0) scale(1); } 15%{ transform:rotate(-9deg) scale(1.05); } 30%{ transform:rotate(8deg) scale(1.08); } 45%{ transform:rotate(-6deg) scale(1.05); } 60%{ transform:rotate(5deg) scale(1.03); } 75%{ transform:rotate(0) scale(1); } }
+.tfr-hint{ font-size:12px; opacity:.7; font-weight:700; margin-top:4px; animation:tfrBlink 1.4s infinite; }
+@keyframes tfrBlink{ 50%{ opacity:.25; } }
+.tfr-ring{ position:absolute; left:50%; top:50%; width:40px; height:40px; margin:-20px 0 0 -20px; border-radius:50%; border:3px solid var(--rc,#ffd43b); opacity:0; pointer-events:none; }
+.tfr-card{ display:none; margin-top:2px; padding:18px 16px 14px; border-radius:20px; background:linear-gradient(160deg,rgba(40,24,80,.96),rgba(18,12,40,.96)); border:2px solid var(--rc,#ffd43b); box-shadow:0 0 34px var(--rcg,rgba(255,212,59,.45)); }
+.tfr-prev{ display:flex; align-items:center; justify-content:center; min-height:96px; margin-bottom:8px; }
+.tfr-prev .tf-av{ width:96px; height:96px; border-radius:50%; object-fit:cover; }
+.tfr-prev .tf-emoji{ font-size:64px; }
+.tfr-prev .tf-bgprev{ width:100%; height:110px; border-radius:12px; background-size:cover; background-position:center; }
+.tfr-prev .tf-bigemoji-prev img{ width:90px; height:90px; object-fit:contain; }
+.tfr-nm{ font-size:19px; font-weight:900; }
+.tfr-rar{ font-size:11px; font-weight:900; letter-spacing:.08em; text-transform:uppercase; color:var(--rc,#ffd43b); margin-top:2px; }
+.tfr-msg{ margin-top:10px; padding:9px 12px; border-radius:12px; background:rgba(255,255,255,.07); font-size:13px; font-style:italic; word-break:break-word; }
+.tfr-actions{ display:none; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:14px; }
+.tfr-actions .tf-btn{ margin-top:0; padding:10px 16px; }
+#tfGiftReveal.opened .tfr-boxwrap{ height:0; overflow:visible; }
+#tfGiftReveal.opened .tfr-box{ position:absolute; animation:tfrPop .55s ease forwards; }
+@keyframes tfrPop{ 0%{ transform:scale(1); opacity:1; } 40%{ transform:scale(1.5) rotate(8deg); opacity:1; } 100%{ transform:scale(2.4); opacity:0; } }
+#tfGiftReveal.opened .tfr-ring{ animation:tfrRing .8s ease-out forwards; }
+@keyframes tfrRing{ 0%{ opacity:.9; transform:scale(1); } 100%{ opacity:0; transform:scale(14); } }
+#tfGiftReveal.opened .tfr-hint, #tfGiftReveal.opened .tfr-from{ display:none; }
+#tfGiftReveal.opened .tfr-card{ display:block; animation:tfrCardIn .55s cubic-bezier(.2,1.3,.3,1) .25s both; }
+#tfGiftReveal.opened .tfr-actions{ display:flex; animation:tfrFade .4s ease .7s both; }
+@keyframes tfrCardIn{ from{ opacity:0; transform:scale(.4) translateY(30px); } to{ opacity:1; transform:scale(1) translateY(0); } }
+.tfr-conf{ position:absolute; left:50%; top:42%; width:9px; height:14px; border-radius:2px; opacity:0; pointer-events:none; z-index:1; animation:tfrConf 1.6s cubic-bezier(.15,.8,.3,1) forwards; }
+@keyframes tfrConf{ 0%{ opacity:1; transform:translate(0,0) rotate(0); } 100%{ opacity:0; transform:translate(var(--dx),var(--dy)) rotate(var(--rot)); } }
+@media (prefers-reduced-motion:reduce){
+  .tfr-box, #tfGiftToast .tfgt-ic, #tfGiftBadge, .tfr-hint{ animation:none !important; }
+  .tfr-conf{ display:none; }
+}
 /* aviso de presente no bate papo */
 .global-chat-row.gc-sys{ align-self:center; max-width:100%; justify-content:center; margin-top:10px; }
 .gc-sys-pill{ padding:6px 14px; border-radius:999px; font-size:12px; font-weight:700; text-align:center; color:#ffd43b; background:rgba(255,215,0,.08); border:1px solid rgba(255,215,0,.22); }
@@ -13492,21 +13540,238 @@ document.addEventListener("DOMContentLoaded",()=>{
     m.classList.add("open");
   }
 
+  /* ---------- aviso de presente: badge + som + animação de abrir ---------- */
+  let giftQueue = [];                 // presentes ainda não abertos
+  const giftKnown = new Set();        // ids que já avisaram (som/aviso só uma vez)
+  const giftDone  = new Set();        // ids já abertos nesta sessão
+  let giftUserTok = null, giftRevealIdx = 0, giftRevealTotal = 0, giftAutoTimer = null, giftToastTimer = null, giftCurrent = null;
+
+  function giftSound(kind){
+    try{
+      if(!window.__tfAudioCtx) window.__tfAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const ctx = window.__tfAudioCtx;
+      if(ctx.state === "suspended") ctx.resume();
+      const notes = kind === "open" ? [659, 880, 1175, 1568] : [784, 988, 1175, 1568];
+      const t0 = ctx.currentTime;
+      notes.forEach(function(f, i){
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = kind === "open" ? "triangle" : "sine";
+        o.frequency.value = f;
+        o.connect(g); g.connect(ctx.destination);
+        const t = t0 + i * 0.11;
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(0.2, t + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.38);
+        o.start(t); o.stop(t + 0.4);
+      });
+    }catch(e){}
+  }
+  // libera o áudio no primeiro toque (navegadores bloqueiam som sem interação)
+  document.addEventListener("pointerdown", function(){
+    try{
+      if(!window.__tfAudioCtx) window.__tfAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if(window.__tfAudioCtx.state === "suspended") window.__tfAudioCtx.resume();
+    }catch(e){}
+  }, { once:true, passive:true });
+
+  function updateGiftBadge(){
+    const n = giftQueue.length;
+    window.__tfGiftPending = n;
+    const btn = $("globalChatBtn");
+    if(btn){
+      let b = $("tfGiftBadge");
+      if(!b){ b = document.createElement("span"); b.id = "tfGiftBadge"; btn.appendChild(b); }
+      b.textContent = "🎁 " + n;
+      b.style.display = n > 0 ? "inline-flex" : "none";
+    }
+    if(typeof window.tfSyncCommDot === "function") window.tfSyncCommDot();
+  }
+
+  function hideGiftToast(){
+    const t = $("tfGiftToast");
+    if(t) t.classList.remove("show");
+    clearTimeout(giftToastTimer);
+  }
+  function showGiftToast(fresh){
+    let t = $("tfGiftToast");
+    if(!t){
+      t = document.createElement("div");
+      t.id = "tfGiftToast";
+      t.addEventListener("click", function(){ hideGiftToast(); openGiftReveal(); });
+      document.body.appendChild(t);
+    }
+    const g = fresh[0];
+    const txt = fresh.length === 1
+      ? '<b>' + esc(g.from) + '</b> te mandou um presente!'
+      : 'Você recebeu <b>' + fresh.length + ' presentes</b>!';
+    t.innerHTML = '<span class="tfgt-ic">🎁</span><div>' + txt + '<small>Toque para abrir (ou abra o Bate papo)</small></div>';
+    void t.offsetWidth;
+    t.classList.add("show");
+    clearTimeout(giftToastTimer);
+    giftToastTimer = setTimeout(hideGiftToast, 9000);
+  }
+
+  function ensureGiftReveal(){
+    let m = $("tfGiftReveal");
+    if(m) return m;
+    m = document.createElement("div");
+    m.id = "tfGiftReveal";
+    m.innerHTML =
+      '<div class="tfr-stage" role="dialog" aria-modal="true" aria-label="Abrir presente">' +
+        '<button type="button" class="tfr-x" id="tfrClose" aria-label="Fechar">✕</button>' +
+        '<div class="tfr-count" id="tfrCount"></div>' +
+        '<div class="tfr-from" id="tfrFrom"></div>' +
+        '<div class="tfr-boxwrap" id="tfrBoxWrap"><div class="tfr-ring"></div><div class="tfr-box" id="tfrBox">🎁</div></div>' +
+        '<div class="tfr-hint" id="tfrHint">Toque no presente para abrir</div>' +
+        '<div class="tfr-card" id="tfrCard">' +
+          '<div class="tfr-prev" id="tfrPrev"></div>' +
+          '<div class="tfr-nm" id="tfrNm"></div><div class="tfr-rar" id="tfrRar"></div>' +
+          '<div class="tfr-msg" id="tfrMsg" style="display:none"></div>' +
+        '</div>' +
+        '<div class="tfr-actions" id="tfrActions"></div>' +
+      '</div>';
+    document.body.appendChild(m);
+    $("tfrBoxWrap").addEventListener("click", openGiftBox);
+    $("tfrClose").addEventListener("click", closeGiftReveal);
+    $("tfrActions").addEventListener("click", function(e){
+      const b = e.target.closest("button[data-r]");
+      if(!b) return;
+      if(b.dataset.r === "next"){ showGiftStage(); return; }
+      if(b.dataset.r === "inv"){
+        const it = giftCurrent && giftCurrent.item;
+        closeGiftReveal();
+        openShop("inv", it && it.type && it.type !== "xp" ? it.type : "avatar");
+        return;
+      }
+      closeGiftReveal();
+    });
+    document.addEventListener("keydown", function(e){
+      if(e.key === "Escape" && m.classList.contains("open")) closeGiftReveal();
+    });
+    return m;
+  }
+
+  function closeGiftReveal(){
+    clearTimeout(giftAutoTimer);
+    const m = $("tfGiftReveal");
+    if(m){ m.classList.remove("open", "opened"); }
+  }
+
+  function openGiftReveal(){
+    if(!giftQueue.length) return;
+    const m = ensureGiftReveal();
+    if(m.classList.contains("open")) return;
+    hideGiftToast();
+    giftRevealIdx = 0;
+    giftRevealTotal = giftQueue.length;
+    m.classList.add("open");
+    showGiftStage();
+  }
+
+  function showGiftStage(){
+    const m = $("tfGiftReveal");
+    if(!m) return;
+    clearTimeout(giftAutoTimer);
+    giftCurrent = giftQueue[0] || null;
+    if(!giftCurrent){ closeGiftReveal(); return; }
+    giftRevealIdx++;
+    const it = giftCurrent.item || {};
+    const r = RARITY[it.rarity] || RARITY.common;
+    m.classList.remove("opened");
+    m.style.setProperty("--rc", r[1]);
+    m.style.setProperty("--rcg", r[1] + "88");
+    $("tfrCount").textContent = giftRevealTotal > 1 ? "Presente " + giftRevealIdx + " de " + giftRevealTotal : "";
+    $("tfrFrom").innerHTML = '🎁 <b>' + esc(giftCurrent.from) + '</b> te enviou um presente!';
+    $("tfrHint").style.display = "";
+    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    giftAutoTimer = setTimeout(openGiftBox, reduce ? 200 : 1800);
+  }
+
+  function spawnConfetti(color){
+    const m = $("tfGiftReveal");
+    if(!m) return;
+    const cols = [color, "#ffd43b", "#ff6bd6", "#4dabf7", "#69db7c", "#ffffff"];
+    for(let i = 0; i < 44; i++){
+      const c = document.createElement("i");
+      c.className = "tfr-conf";
+      const ang = Math.random() * Math.PI * 2, dist = 120 + Math.random() * 190;
+      c.style.setProperty("--dx", Math.round(Math.cos(ang) * dist) + "px");
+      c.style.setProperty("--dy", Math.round(Math.sin(ang) * dist * 0.9 + 90) + "px");
+      c.style.setProperty("--rot", Math.round((Math.random() - .5) * 900) + "deg");
+      c.style.background = cols[i % cols.length];
+      c.style.animationDelay = (Math.random() * 0.12) + "s";
+      m.appendChild(c);
+      setTimeout(function(){ c.remove(); }, 1900);
+    }
+  }
+
+  function openGiftBox(){
+    const m = $("tfGiftReveal");
+    if(!m || !m.classList.contains("open") || m.classList.contains("opened") || !giftCurrent) return;
+    clearTimeout(giftAutoTimer);
+    const g = giftCurrent, it = g.item || {};
+    const r = RARITY[it.rarity] || RARITY.common;
+    $("tfrPrev").innerHTML = preview(it);
+    $("tfrNm").textContent = it.name || "Presente";
+    $("tfrRar").textContent = it.type === "xp" ? "XP" : r[0];
+    const msg = $("tfrMsg");
+    if(g.message){ msg.textContent = "“" + g.message + "”"; msg.style.display = ""; }
+    else{ msg.style.display = "none"; }
+    const more = giftQueue.length > 1;
+    $("tfrActions").innerHTML =
+      (more ? '<button type="button" class="tf-btn buy" data-r="next">Próximo presente ▶</button>'
+            : '<button type="button" class="tf-btn buy" data-r="inv">🎒 Ver no inventário</button>') +
+      '<button type="button" class="tf-btn" data-r="close">Fechar</button>';
+    m.classList.add("opened");
+    giftSound("open");
+    spawnConfetti(r[1]);
+    // presente aberto: sai da fila e é marcado como visto no servidor
+    giftDone.add(g.id);
+    giftQueue = giftQueue.filter(function(x){ return x.id !== g.id; });
+    updateGiftBadge();
+    call("/api/gifts/seen", { method:"POST", body: JSON.stringify({ ids:[g.id] }) });
+    const sm = $("tfShopModal");
+    if(sm && sm.style.display === "flex"){ loadShop().then(render); }
+  }
+
+  function resetGifts(){
+    giftQueue = []; giftKnown.clear(); giftDone.clear();
+    closeGiftReveal(); hideGiftToast(); updateGiftBadge();
+  }
+
   async function checkGifts(){
-    if(giftsBusy || !getToken() || document.hidden) return;
+    const tok = getToken();
+    if(!tok){ if(giftUserTok){ giftUserTok = null; resetGifts(); } return; }
+    if(giftUserTok !== tok){ if(giftUserTok) resetGifts(); giftUserTok = tok; }
+    if(giftsBusy || document.hidden) return;
     giftsBusy = true;
     try{
       const r = await call("/api/gifts/pending");
-      if(!r.ok || !Array.isArray(r.j.gifts) || !r.j.gifts.length) return;
-      giftInboxList = giftInboxList.concat(r.j.gifts);
-      renderGiftInbox();
-      call("/api/gifts/seen", { method:"POST", body: "{}" });
+      if(!r.ok || !Array.isArray(r.j.gifts)) return;
+      const list = r.j.gifts.filter(function(g){ return !giftDone.has(g.id); });
+      const fresh = list.filter(function(g){ return !giftKnown.has(g.id); });
+      fresh.forEach(function(g){ giftKnown.add(g.id); });
+      giftQueue = list;
+      updateGiftBadge();
+      if(!fresh.length) return;
+      giftSound("arrive");
+      const revealOpen = $("tfGiftReveal") && $("tfGiftReveal").classList.contains("open");
+      if(window.__globalChatOpen && !revealOpen) openGiftReveal();   // já está no chat: abre na hora
+      else if(!revealOpen) showGiftToast(fresh);
       const sm = $("tfShopModal");
       if(sm && sm.style.display === "flex"){ await loadShop(); render(); }
     }finally{
       giftsBusy = false;
     }
   }
+
+  // entrou no Bate papo com presente esperando: abre a animação
+  document.addEventListener("click", function(e){
+    if(e.target && e.target.closest && e.target.closest("#globalChatBtn")){
+      setTimeout(function(){ if(giftQueue.length) openGiftReveal(); }, 650);
+    }
+  });
+  document.addEventListener("visibilitychange", function(){ if(!document.hidden) setTimeout(checkGifts, 400); });
 
   /* ---------- abrir / fechar ---------- */
   async function openShop(tab, cat){
@@ -13608,7 +13873,7 @@ document.addEventListener("DOMContentLoaded",()=>{
   else wire();
   syncLoggedUi();
   setInterval(syncLoggedUi, 2500);
-  setInterval(checkGifts, 60000);
+  setInterval(checkGifts, 20000);
 
   window.addEventListener("load", function(){
     setTimeout(function(){
@@ -13700,6 +13965,7 @@ document.addEventListener("DOMContentLoaded",()=>{
     }
     const mdot = document.querySelector('#masterChatsTopBtn [data-master-badge="1"]');
     if(mdot && mdot.style.display !== "none") n += 1;
+    n += Number(window.__tfGiftPending || 0);   // presentes esperando para abrir
     return n;
   }
   function syncDot(){
@@ -13717,6 +13983,7 @@ document.addEventListener("DOMContentLoaded",()=>{
     const b = $(id);
     if(b) obs.observe(b, { attributes:true, childList:true, subtree:true, characterData:true, attributeFilter:["class","style"] });
   });
+  window.tfSyncCommDot = syncDot;
   setInterval(syncDot, 3000);
   syncDot();
 
